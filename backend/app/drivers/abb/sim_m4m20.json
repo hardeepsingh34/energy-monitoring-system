@@ -1,0 +1,123 @@
+{
+  "driver_id": "sim_abb_m4m20",
+  "manufacturer": "Virtual ABB",
+  "model": "SIM-M4M20",
+  "protocol": "Modbus TCP",
+  "device_type": "energy_meter",
+  "function_code": 3,
+  "data_type": "float32",
+  "word_order": "big",
+  "byte_order": "big",
+  "read_blocks": [
+    {
+      "address": 200,
+      "count": 56
+    }
+  ],
+  "registers": {
+    "voltage_l1": {
+      "address": 200,
+      "unit": "V"
+    },
+    "voltage_l2": {
+      "address": 202,
+      "unit": "V"
+    },
+    "voltage_l3": {
+      "address": 204,
+      "unit": "V"
+    },
+    "current_l1": {
+      "address": 206,
+      "unit": "A"
+    },
+    "current_l2": {
+      "address": 208,
+      "unit": "A"
+    },
+    "current_l3": {
+      "address": 210,
+      "unit": "A"
+    },
+    "frequency": {
+      "address": 212,
+      "unit": "Hz"
+    },
+    "power_factor": {
+      "address": 214,
+      "unit": "PF"
+    },
+    "active_power": {
+      "address": 216,
+      "unit": "kW"
+    },
+    "total_energy": {
+      "address": 222,
+      "unit": "kWh"
+    },
+    "voltage_l12": {
+      "address": 224,
+      "unit": "V"
+    },
+    "voltage_l23": {
+      "address": 226,
+      "unit": "V"
+    },
+    "voltage_l31": {
+      "address": 228,
+      "unit": "V"
+    },
+    "voltage_avg": {
+      "address": 230,
+      "unit": "V"
+    },
+    "voltage_ll_avg": {
+      "address": 232,
+      "unit": "V"
+    },
+    "current_neutral": {
+      "address": 234,
+      "unit": "A"
+    },
+    "current_avg": {
+      "address": 236,
+      "unit": "A"
+    },
+    "voltage_thd_l1": {
+      "address": 238,
+      "unit": "%"
+    },
+    "voltage_thd_l2": {
+      "address": 240,
+      "unit": "%"
+    },
+    "voltage_thd_l3": {
+      "address": 242,
+      "unit": "%"
+    },
+    "voltage_thd_avg": {
+      "address": 244,
+      "unit": "%"
+    },
+    "current_thd_l1": {
+      "address": 246,
+      "unit": "%"
+    },
+    "current_thd_l2": {
+      "address": 248,
+      "unit": "%"
+    },
+    "current_thd_l3": {
+      "address": 250,
+      "unit": "%"
+    },
+    "current_thd_avg": {
+      "address": 252,
+      "unit": "%"
+    },
+    "apparent_energy": {
+      "address": 254,
+      "unit": "kVAh"
+    }
+  }
+}

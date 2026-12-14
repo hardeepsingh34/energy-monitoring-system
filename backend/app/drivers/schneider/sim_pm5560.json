@@ -1,0 +1,123 @@
+{
+  "driver_id": "sim_schneider_pm5560",
+  "manufacturer": "Virtual Schneider",
+  "model": "SIM-PM5560",
+  "protocol": "Modbus TCP",
+  "device_type": "energy_meter",
+  "function_code": 3,
+  "data_type": "float32",
+  "word_order": "big",
+  "byte_order": "big",
+  "read_blocks": [
+    {
+      "address": 0,
+      "count": 56
+    }
+  ],
+  "registers": {
+    "voltage_l1": {
+      "address": 0,
+      "unit": "V"
+    },
+    "voltage_l2": {
+      "address": 2,
+      "unit": "V"
+    },
+    "voltage_l3": {
+      "address": 4,
+      "unit": "V"
+    },
+    "current_l1": {
+      "address": 6,
+      "unit": "A"
+    },
+    "current_l2": {
+      "address": 8,
+      "unit": "A"
+    },
+    "current_l3": {
+      "address": 10,
+      "unit": "A"
+    },
+    "frequency": {
+      "address": 12,
+      "unit": "Hz"
+    },
+    "power_factor": {
+      "address": 14,
+      "unit": "PF"
+    },
+    "active_power": {
+      "address": 16,
+      "unit": "kW"
+    },
+    "total_energy": {
+      "address": 22,
+      "unit": "kWh"
+    },
+    "voltage_l12": {
+      "address": 24,
+      "unit": "V"
+    },
+    "voltage_l23": {
+      "address": 26,
+      "unit": "V"
+    },
+    "voltage_l31": {
+      "address": 28,
+      "unit": "V"
+    },
+    "voltage_avg": {
+      "address": 30,
+      "unit": "V"
+    },
+    "voltage_ll_avg": {
+      "address": 32,
+      "unit": "V"
+    },
+    "current_neutral": {
+      "address": 34,
+      "unit": "A"
+    },
+    "current_avg": {
+      "address": 36,
+      "unit": "A"
+    },
+    "voltage_thd_l1": {
+      "address": 38,
+      "unit": "%"
+    },
+    "voltage_thd_l2": {
+      "address": 40,
+      "unit": "%"
+    },
+    "voltage_thd_l3": {
+      "address": 42,
+      "unit": "%"
+    },
+    "voltage_thd_avg": {
+      "address": 44,
+      "unit": "%"
+    },
+    "current_thd_l1": {
+      "address": 46,
+      "unit": "%"
+    },
+    "current_thd_l2": {
+      "address": 48,
+      "unit": "%"
+    },
+    "current_thd_l3": {
+      "address": 50,
+      "unit": "%"
+    },
+    "current_thd_avg": {
+      "address": 52,
+      "unit": "%"
+    },
+    "apparent_energy": {
+      "address": 54,
+      "unit": "kVAh"
+    }
+  }
+}

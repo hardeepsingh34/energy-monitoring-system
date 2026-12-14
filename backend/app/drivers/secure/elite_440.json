@@ -1,0 +1,167 @@
+{
+    "driver_id": "secure_elite_440",
+    "manufacturer": "Secure Meters",
+    "model": "Elite 440",
+    "hardware_model": "Elite 440-445",
+    "protocol": "Modbus TCP",
+    "device_type": "energy_meter",
+    "function_code": 3,
+    "data_type": "float32",
+    "word_order": "little",
+    "byte_order": "big",
+     
+    "read_blocks": [
+    {
+        "address": 99,
+        "count": 74
+    },
+    {
+        "address": 177,
+        "count": 12
+    },
+    {
+        "address": 199,
+        "count": 2
+    },
+    {
+        "address": 215,
+        "count": 2
+    }
+],
+
+"calculated_parameters": {
+    "voltage_ll_avg": {
+        "operation": "average",
+        "sources": [
+            "voltage_l12",
+            "voltage_l23",
+            "voltage_l31"
+        ],
+        "unit": "V"
+    },
+    "current_avg": {
+        "operation": "average",
+        "sources": [
+            "current_l1",
+            "current_l2",
+            "current_l3"
+        ],
+        "unit": "A"
+    },
+    "voltage_thd_avg": {
+        "operation": "average",
+        "sources": [
+            "voltage_thd_l1",
+            "voltage_thd_l2",
+            "voltage_thd_l3"
+        ],
+        "unit": "%"
+    },
+    "current_thd_avg": {
+        "operation": "average",
+        "sources": [
+            "current_thd_l1",
+            "current_thd_l2",
+            "current_thd_l3"
+        ],
+        "unit": "%"
+    }
+},
+
+
+    "registers": {
+        "frequency": {
+            "address": 171,
+            "unit": "Hz"
+        },
+        "power_factor": {
+            "address": 139,
+            "unit": "PF"
+        },
+
+        "voltage_l1": {
+            "address": 99,
+            "unit": "V"
+        },
+        "voltage_l2": {
+            "address": 101,
+            "unit": "V"
+        },
+        "voltage_l3": {
+            "address": 103,
+            "unit": "V"
+        },
+        "voltage_l12": {
+            "address": 107,
+            "unit": "V"
+        },
+        "voltage_l23": {
+            "address": 109,
+            "unit": "V"
+        },
+        "voltage_l31": {
+            "address": 111,
+            "unit": "V"
+        },
+        "voltage_avg": {
+            "address": 105,
+            "unit": "V"
+        },
+
+        "current_l1": {
+            "address": 113,
+            "unit": "A"
+        },
+        "current_l2": {
+            "address": 115,
+            "unit": "A"
+        },
+        "current_l3": {
+            "address": 117,
+            "unit": "A"
+        },
+        "current_neutral": {
+            "address": 119,
+            "unit": "A"
+        },
+
+        "voltage_thd_l1": {
+            "address": 177,
+            "unit": "%"
+        },
+        "voltage_thd_l2": {
+            "address": 179,
+            "unit": "%"
+        },
+        "voltage_thd_l3": {
+            "address": 181,
+            "unit": "%"
+        },
+
+        "current_thd_l1": {
+            "address": 183,
+            "unit": "%"
+        },
+        "current_thd_l2": {
+            "address": 185,
+            "unit": "%"
+        },
+        "current_thd_l3": {
+            "address": 187,
+            "unit": "%"
+        },
+
+        "active_power": {
+            "address": 147,
+            "unit": "kW"
+        },
+        "total_energy": {
+            "address": 199,
+            "unit": "kWh"
+        },
+        "apparent_energy": {
+            "address": 215,
+            "unit": "kVAh"
+        }
+    }
+}

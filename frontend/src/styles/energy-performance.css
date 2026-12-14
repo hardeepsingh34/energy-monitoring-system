@@ -1,0 +1,316 @@
+
+.ep-panel {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #29445f;
+  border-radius: 10px;
+  background: #0b1e32;
+  color: #e7f0fa;
+}
+
+.ep-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px;
+  background: #142b49;
+  border-bottom: 1px solid #29445f;
+}
+
+.ep-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.ep-title svg {
+  color: #67c9ed;
+  flex-shrink: 0;
+}
+
+.ep-title h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+}
+
+.ep-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.ep-actions button,
+.ep-modal-header button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: #91aac3;
+  cursor: pointer;
+}
+
+.ep-actions button:hover,
+.ep-modal-header button:hover {
+  background: #38bdf815;
+  color: #38bdf8;
+}
+
+.ep-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.ep-value-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.ep-value-row span {
+  color: #a8bfd5;
+}
+
+.ep-value-row strong {
+  color: #e7f0fa;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep-positive {
+  color: #2dd4bf !important;
+}
+
+.ep-negative {
+  color: #f87171 !important;
+}
+
+.ep-note {
+  color: #91aac3;
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.ep-coverage {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 14px;
+  border-top: 1px solid #29445f;
+}
+
+.ep-progress-track {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #29445f;
+}
+
+.ep-progress-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 250ms ease;
+}
+
+.ep-good {
+  background: #2dd4bf;
+}
+
+.ep-partial {
+  background: #fbbf24;
+}
+
+.ep-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid #fbbf2440;
+  border-radius: 5px;
+  background: #fbbf240b;
+  color: #fbbf24;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.ep-warning svg {
+  flex-shrink: 0;
+}
+
+/* SETTINGS MODAL */
+
+.ep-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 15px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+
+.ep-modal {
+  width: 100%;
+  max-width: 450px;
+  max-height: 90dvh;
+  overflow-y: auto;
+
+  border: 1px solid #36536f;
+  border-radius: 10px;
+
+  background: #0b1e32;
+  color: #e7f0fa;
+
+  box-shadow: 0 20px 60px #0006;
+}
+
+.ep-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  background: #142b49;
+  border-bottom: 1px solid #29445f;
+}
+
+.ep-modal-header h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.ep-modal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+}
+
+.ep-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+
+  border: 1px solid #29445f;
+  border-radius: 7px;
+  background: #102238;
+}
+
+.ep-form h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  font-size: 14px;
+  color: #67c9ed;
+}
+
+.ep-form label {
+  font-size: 12px;
+  color: #a8bfd5;
+}
+
+.ep-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+
+  border: 1px solid #36536f;
+  border-radius: 5px;
+
+  background: #0b192b;
+  color: #e7f0fa;
+  color-scheme: dark;
+  outline: none;
+}
+
+.ep-form input:focus {
+  border-color: #38bdf8;
+}
+
+.ep-form small {
+  font-size: 11px;
+  color: #91aac3;
+  line-height: 1.5;
+}
+
+.ep-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-top: 5px;
+  padding: 11px;
+
+  border: none;
+  border-radius: 5px;
+  background: #0284c7;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ep-form button:hover {
+  background: #0369a1;
+}
+
+.ep-form button:disabled,
+.ep-actions button:disabled,
+.ep-modal-header button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ep-error-message,
+.ep-success-message {
+  padding: 12px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+.ep-error-message {
+  background: #f8717115;
+  color: #f87171;
+}
+
+.ep-success-message {
+  background: #2dd4bf15;
+  color: #2dd4bf;
+}
+
+.ep-spinning {
+  animation: ep-spin 1s linear infinite;
+}
+
+@keyframes ep-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ep-spinning {
+    animation: none;
+  }
+
+  .ep-progress-fill {
+    transition: none;
+  }
+}

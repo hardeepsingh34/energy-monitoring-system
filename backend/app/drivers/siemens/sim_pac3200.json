@@ -1,0 +1,123 @@
+{
+  "driver_id": "sim_siemens_pac3200",
+  "manufacturer": "Virtual Siemens",
+  "model": "SIM-PAC3200",
+  "protocol": "Modbus TCP",
+  "device_type": "energy_meter",
+  "function_code": 3,
+  "data_type": "float32",
+  "word_order": "little",
+  "byte_order": "big",
+  "read_blocks": [
+    {
+      "address": 100,
+      "count": 56
+    }
+  ],
+  "registers": {
+    "voltage_l1": {
+      "address": 100,
+      "unit": "V"
+    },
+    "voltage_l2": {
+      "address": 102,
+      "unit": "V"
+    },
+    "voltage_l3": {
+      "address": 104,
+      "unit": "V"
+    },
+    "current_l1": {
+      "address": 106,
+      "unit": "A"
+    },
+    "current_l2": {
+      "address": 108,
+      "unit": "A"
+    },
+    "current_l3": {
+      "address": 110,
+      "unit": "A"
+    },
+    "frequency": {
+      "address": 112,
+      "unit": "Hz"
+    },
+    "power_factor": {
+      "address": 114,
+      "unit": "PF"
+    },
+    "active_power": {
+      "address": 116,
+      "unit": "kW"
+    },
+    "total_energy": {
+      "address": 122,
+      "unit": "kWh"
+    },
+    "voltage_l12": {
+      "address": 124,
+      "unit": "V"
+    },
+    "voltage_l23": {
+      "address": 126,
+      "unit": "V"
+    },
+    "voltage_l31": {
+      "address": 128,
+      "unit": "V"
+    },
+    "voltage_avg": {
+      "address": 130,
+      "unit": "V"
+    },
+    "voltage_ll_avg": {
+      "address": 132,
+      "unit": "V"
+    },
+    "current_neutral": {
+      "address": 134,
+      "unit": "A"
+    },
+    "current_avg": {
+      "address": 136,
+      "unit": "A"
+    },
+    "voltage_thd_l1": {
+      "address": 138,
+      "unit": "%"
+    },
+    "voltage_thd_l2": {
+      "address": 140,
+      "unit": "%"
+    },
+    "voltage_thd_l3": {
+      "address": 142,
+      "unit": "%"
+    },
+    "voltage_thd_avg": {
+      "address": 144,
+      "unit": "%"
+    },
+    "current_thd_l1": {
+      "address": 146,
+      "unit": "%"
+    },
+    "current_thd_l2": {
+      "address": 148,
+      "unit": "%"
+    },
+    "current_thd_l3": {
+      "address": 150,
+      "unit": "%"
+    },
+    "current_thd_avg": {
+      "address": 152,
+      "unit": "%"
+    },
+    "apparent_energy": {
+      "address": 154,
+      "unit": "kVAh"
+    }
+  }
+}

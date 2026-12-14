@@ -1,0 +1,269 @@
+
+/* ===================================
+   HISTORICAL ANALYTICS
+=================================== */
+
+.history-filter-panel {
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.history-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--primary);
+  margin-bottom: 24px;
+}
+
+.history-filter-heading h2 {
+  margin: 0;
+  color: var(--text);
+  font-size: 17px;
+}
+
+.history-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.history-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.history-field > span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.history-field input,
+.history-field select,
+.statistic-select {
+  width: 100%;
+  min-width: 0;
+  padding: 12px 14px;
+
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  font-size: 13px;
+  color-scheme: dark;
+}
+
+.history-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+
+  margin-top: 18px;
+  padding-bottom: 24px;
+
+  border-bottom: 1px solid var(--border);
+}
+
+.history-presets button {
+  padding: 8px 13px;
+  background: var(--panel);
+  color: var(--muted);
+
+  border: 1px solid var(--border);
+  border-radius: 6px;
+
+  font-size: 12px;
+  transition: 150ms;
+}
+
+.history-presets button:hover {
+  background: #12334a;
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+.parameter-selection-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  margin: 24px 0 16px;
+}
+
+.parameter-selection-heading h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+.parameter-selection-heading span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.history-parameter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.history-parameter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 0;
+  padding: 12px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  cursor: pointer;
+  transition: 150ms;
+}
+
+.history-parameter-option:hover {
+  border-color: #475569;
+}
+
+.history-parameter-option.selected {
+   background: var(--panel);
+  border: 1px solid var(--border);
+}
+
+.history-parameter-option input {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  accent-color: #38bdf8;
+  border: 1px solid var(--border);
+}
+
+.history-parameter-option span {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.history-parameter-option small {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.history-actions {
+  display: flex;
+  justify-content: flex-end;
+
+  margin-top: 24px;
+  padding-top: 20px;
+
+  border-top: 1px solid var(--border);
+}
+
+.historical-page .primary-button {
+  border: none;
+  justify-content: center;
+}
+
+.historical-page button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.historical-page .meter-warning {
+  margin-top: 18px;
+  border-radius: 7px;
+}
+
+.historical-chart {
+  width: 100%;
+  min-width: 0;
+  padding: 24px 12px 12px;
+}
+
+.statistic-select {
+  width: auto;
+  min-width: 120px;
+}
+
+.history-result-caption {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 8px 0 0;
+}
+
+.quality-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.quality-track {
+  width: 70px;
+  height: 5px;
+
+  background: #253349;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.quality-fill {
+  height: 100%;
+  background: #38bdf8;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.quality-cell span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.spinning {
+  animation: history-spin 1s linear infinite;
+}
+
+@keyframes history-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1200px) {
+  .history-parameter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .history-filter-panel {
+    padding: 16px;
+  }
+
+  .history-filter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-parameter-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-actions button {
+    width: 100%;
+  }
+
+  .historical-chart {
+    padding: 12px 0;
+  }
+
+  .historical-page .panel-heading {
+    flex-wrap: wrap;
+  }
+}

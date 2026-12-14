@@ -1,0 +1,95 @@
+/* =====================================
+   NIGHT MODE — DEFAULT
+===================================== */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: linear-gradient(135deg, #151e33 0%, #434952 50%, #0f172a 100%);
+  --sidebar: #0e1728;
+  --panel: rgba(5, 5, 5, 0.35);
+  --panel-light: rgba(5, 5, 5, 0.25);
+
+  --border: #253349;
+
+  --text: #ffffff;
+  --muted: #dce1e9;
+
+  --primary: #38bdf8;
+  --green: #4ade80;
+  --red: #f87171;
+  --amber: #facc15;
+
+  --hover: #1e293b;
+  --input-bg: #0b1120;
+
+  --chart-grid: #253349;
+  --chart-text: #94a3b8;
+
+  --shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* =====================================
+   DAY MODE
+===================================== */
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: linear-gradient(135deg, #b1d6fb 0%, #71ade2 50%, #aecdf6 100%);
+  --sidebar: #ffffff;
+  --panel:  rgba(255, 234, 234, 0.25);
+  --panel-light: rgba(255, 234, 234, 0.15);
+
+  --border: #dbe3ed;
+
+  --text: #06090f;
+  --muted: #1e2530;
+
+  --primary: #0284c7;
+  --green: #15803d;
+  --red: #dc2626;
+  --amber: #b45309;
+
+  --hover: #e2e8f0;
+  --input-bg: #ffffff;
+
+  --chart-grid: #e2e8f0;
+  --chart-text: #64748b;
+
+  --shadow: rgba(15, 23, 42, 0.08);
+}
+
+/* =====================================
+   GLOBAL THEME
+===================================== */
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+input,
+select,
+textarea {
+  background-color: var(--input-bg);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+}
