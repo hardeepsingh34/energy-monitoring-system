@@ -5,10 +5,10 @@
   gap: 14px;
   min-width: 0;
   padding: 16px;
-  background: #0b1e32;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 8px;
-  color: #e2e8f0;
+  color: var(--text);
 }
 
 .sga-header,
@@ -25,7 +25,7 @@
 
 .sga-heading > svg,
 .sga-panel-heading > svg {
-  color: #38bdf8;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -39,7 +39,7 @@
 .sga-heading span {
   display: block;
   margin-top: 4px;
-  color: #94a3b8;
+  color: var(--text);
   font-size: 11px;
 }
 
@@ -48,15 +48,15 @@
   align-items: center;
   gap: 7px;
   padding: 7px 11px;
-  border: 1px solid #29445f;
+  border: 1px solid var(--border);
   border-radius: 5px;
-  background: #10263d;
-  color: #cbd5e1;
+  background: var(--panel);
+  color: var(--text);
   cursor: pointer;
 }
 
 .sga-refresh:hover:not(:disabled) {
-  border-color: #38bdf8;
+  border-color: var(--primary);
 }
 
 .sga-refresh:disabled {
@@ -73,14 +73,14 @@
 .sga-metric {
   min-width: 0;
   padding: 14px;
-  background: #10263d;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 6px;
 }
 
 .sga-metric > span {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .sga-metric-value {
@@ -99,19 +99,19 @@
 
 .sga-metric-value small {
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .sga-metric-value.blue {
-  color: #38bdf8;
+  color: var(--primary);
 }
 
 .sga-metric-value.green {
-  color: #2dd4bf;
+  color: var(--green);
 }
 
 .sga-metric-value.amber {
-  color: #fbbf24;
+  color: var(--amber);
 }
 
 .sga-chart-grid {
@@ -124,9 +124,9 @@
 .sga-panel {
   min-width: 0;
   padding: 14px;
-  border: 1px solid #29445f;
+  border: 1px solid var(--border);
   border-radius: 6px;
-  background: #10263d;
+  background: var(--panel);
 }
 
 .sga-panel-heading {
@@ -144,7 +144,7 @@
   justify-content: center;
   gap: 16px;
   font-size: 11px;
-  color: #94a3b8;
+  color: var(--text);
 }
 
 .sga-legend span {
@@ -160,11 +160,11 @@
 }
 
 .sga-legend .good {
-  background: #38bdf8;
+  background: var(--primary);
 }
 
 .sga-legend .partial {
-  background: #eab308;
+  background: var(--amber);
 }
 
 .sga-ranking {
@@ -184,14 +184,14 @@
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
-  color: #e2e8f0;
+  color: var(--text);
   text-align: left;
   cursor: pointer;
 }
 
 .sga-ranking-item:hover:not(:disabled) {
-  background: #172f48;
-  border-color: #29445f;
+  background: var(--panel);
+  border-color: var(--border);
 }
 
 .sga-ranking-item:disabled {
@@ -217,13 +217,13 @@
 
 .sga-ranking-footer {
   font-size: 10px;
-  color: #94a3b8;
+  color: var(--text);
 }
 
 .sga-progress {
   height: 8px;
   overflow: hidden;
-  background: #29445f;
+  background: var(--panel);
   border-radius: 3px;
 }
 
@@ -234,11 +234,11 @@
 }
 
 .sga-progress .good {
-  background: #38bdf8;
+  background: var(--primary);
 }
 
 .sga-progress .partial {
-  background: #eab308;
+  background: var(--amber);
 }
 
 .sga-quality {
@@ -257,15 +257,15 @@
 }
 
 .sga-quality.good {
-  color: #4ade80;
+  color: var(--green);
 }
 
 .sga-quality.partial {
-  color: #fbbf24;
+  color: var(--amber);
 }
 
 .sga-quality.unavailable {
-  color: #94a3b8;
+  color: var(--muted);
 }
 
 .sga-table-wrapper {
@@ -281,32 +281,32 @@
 .sga-table th,
 .sga-table td {
   padding: 12px 10px;
-  border-bottom: 1px solid #29445f;
+  border-bottom: 1px solid var(--border);
   text-align: left;
   white-space: nowrap;
 }
 
 .sga-table th {
-  color: #94a3b8;
+  color: var(--text);
   font-size: 11px;
   font-weight: 500;
 }
 
 .sga-table tbody tr:hover {
-  background: #172f48;
+  background: var(--panel);
 }
 
 .sga-meter-link {
   padding: 0;
   background: transparent;
   border: none;
-  color: #38bdf8;
+  color: var(--primary);
   font: inherit;
   cursor: pointer;
 }
 
 .sga-meter-link:disabled {
-  color: #cbd5e1;
+  color: var(--text);
   cursor: default;
 }
 
@@ -315,10 +315,10 @@
   align-items: flex-start;
   gap: 9px;
   padding: 11px;
-  background: rgba(234, 179, 8, 0.06);
-  border: 1px solid rgba(234, 179, 8, 0.2);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 5px;
-  color: #fbbf24;
+  color: var(--amber);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -329,17 +329,17 @@
 
 .sga-message {
   padding: 20px;
-  color: #94a3b8;
+  color: var(--text);
   font-size: 12px;
   text-align: center;
 }
 
 .sga-tooltip {
   padding: 12px;
-  background: #0b1e32;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 5px;
-  color: #e2e8f0;
+  color: var(--text);
   font-size: 12px;
 }
 

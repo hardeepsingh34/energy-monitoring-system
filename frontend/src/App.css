@@ -985,7 +985,7 @@
     z-index: 90;
 
     border: none;
-    background: rgba(0, 0, 0, 0.5);
+    background: var(--sidebar);
   }
 
   .dashboard-content {

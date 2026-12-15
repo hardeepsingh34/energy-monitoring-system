@@ -7,9 +7,10 @@
   color-scheme: dark;
 
   --background: linear-gradient(135deg, #151e33 0%, #434952 50%, #0f172a 100%);
-  --sidebar: #0e1728;
-  --panel: rgba(5, 5, 5, 0.35);
-  --panel-light: rgba(5, 5, 5, 0.25);
+  --sidebar: #1d2027;
+  --popup: #1d2027;
+  --panel: rgba(1, 1, 1, 0.35);
+  --panel-light: rgba(47, 45, 45, 0.25);
 
   --border: #253349;
 
@@ -20,6 +21,9 @@
   --green: #4ade80;
   --red: #f87171;
   --amber: #facc15;
+  --purple: #c4b5fd;
+  --bwhite: #ffffff;
+  --brown: #352c1e;
 
   --hover: #1e293b;
   --input-bg: #0b1120;
@@ -39,6 +43,7 @@
 
   --background: linear-gradient(135deg, #b1d6fb 0%, #71ade2 50%, #aecdf6 100%);
   --sidebar: #ffffff;
+  --popup: #eceff2;
   --panel:  rgba(255, 234, 234, 0.25);
   --panel-light: rgba(255, 234, 234, 0.15);
 
@@ -51,6 +56,9 @@
   --green: #15803d;
   --red: #dc2626;
   --amber: #b45309;
+  --purple: #8c70f9;
+  --bwhite: #000000;
+  --brown: #decdb3;
 
   --hover: #e2e8f0;
   --input-bg: #ffffff;

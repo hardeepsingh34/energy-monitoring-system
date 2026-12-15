@@ -2,10 +2,10 @@
 .ep-panel {
   min-width: 0;
   overflow: hidden;
-  border: 1px solid #29445f;
+  border: 1px solid var(--border);
   border-radius: 10px;
-  background: #0b1e32;
-  color: #e7f0fa;
+  background: var(--panel);
+  color: var(--text);
 }
 
 .ep-header {
@@ -14,8 +14,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 14px;
-  background: #142b49;
-  border-bottom: 1px solid #29445f;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
 }
 
 .ep-title {
@@ -25,7 +25,7 @@
 }
 
 .ep-title svg {
-  color: #67c9ed;
+  color: var(--primary);
   flex-shrink: 0;
 }
 
@@ -52,14 +52,14 @@
   border: 1px solid transparent;
   border-radius: 5px;
   background: transparent;
-  color: #91aac3;
+  color: var(--text);
   cursor: pointer;
 }
 
 .ep-actions button:hover,
 .ep-modal-header button:hover {
-  background: #38bdf815;
-  color: #38bdf8;
+  background: var(--panel-light);
+  color: var(--primary);
 }
 
 .ep-body {
@@ -78,25 +78,25 @@
 }
 
 .ep-value-row span {
-  color: #a8bfd5;
+  color: var(--text);
 }
 
 .ep-value-row strong {
-  color: #e7f0fa;
+  color: var(--muted);
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .ep-positive {
-  color: #2dd4bf !important;
+  color: var(--green) !important;
 }
 
 .ep-negative {
-  color: #f87171 !important;
+  color: var(--red) !important;
 }
 
 .ep-note {
-  color: #91aac3;
+  color: var(--text);
   font-size: 11px;
   line-height: 1.5;
   overflow-wrap: anywhere;
@@ -107,14 +107,14 @@
   flex-direction: column;
   gap: 9px;
   padding-top: 14px;
-  border-top: 1px solid #29445f;
+  border-top: 1px solid var(--border);
 }
 
 .ep-progress-track {
   height: 6px;
   overflow: hidden;
   border-radius: 6px;
-  background: #29445f;
+  background: var(--panel);
 }
 
 .ep-progress-fill {
@@ -124,11 +124,11 @@
 }
 
 .ep-good {
-  background: #2dd4bf;
+  background: var(--green);
 }
 
 .ep-partial {
-  background: #fbbf24;
+  background: var(--amber);
 }
 
 .ep-warning {
@@ -138,8 +138,8 @@
   padding: 10px;
   border: 1px solid #fbbf2440;
   border-radius: 5px;
-  background: #fbbf240b;
-  color: #fbbf24;
+  background: var(--panel-light);
+  color: var(--amber);
   font-size: 11px;
   line-height: 1.5;
 }
@@ -160,7 +160,7 @@
   justify-content: center;
 
   padding: 15px;
-  background: rgba(0, 0, 0, 0.55);
+  background: var(--panel);
   backdrop-filter: blur(3px);
 }
 
@@ -173,8 +173,8 @@
   border: 1px solid #36536f;
   border-radius: 10px;
 
-  background: #0b1e32;
-  color: #e7f0fa;
+  background: var(--panel);
+  color: var(--bwhite);
 
   box-shadow: 0 20px 60px #0006;
 }
@@ -185,8 +185,8 @@
   align-items: center;
   gap: 10px;
   padding: 16px;
-  background: #142b49;
-  border-bottom: 1px solid #29445f;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
 }
 
 .ep-modal-header h3 {
@@ -207,9 +207,9 @@
   gap: 10px;
   padding: 14px;
 
-  border: 1px solid #29445f;
+  border: 1px solid var(--border);
   border-radius: 7px;
-  background: #102238;
+  background: var(--panel);
 }
 
 .ep-form h4 {
@@ -218,12 +218,12 @@
   gap: 8px;
   margin: 0 0 5px;
   font-size: 14px;
-  color: #67c9ed;
+  color: var(--primary);
 }
 
 .ep-form label {
   font-size: 12px;
-  color: #a8bfd5;
+  color: var(--text);
 }
 
 .ep-form input {
@@ -231,22 +231,22 @@
   width: 100%;
   padding: 10px;
 
-  border: 1px solid #36536f;
+  border: 1px solid var(--border);
   border-radius: 5px;
 
-  background: #0b192b;
-  color: #e7f0fa;
+  background: var(--panel);
+  color: var(--muted);
   color-scheme: dark;
   outline: none;
 }
 
 .ep-form input:focus {
-  border-color: #38bdf8;
+  border-color: var(--primary);
 }
 
 .ep-form small {
   font-size: 11px;
-  color: #91aac3;
+  color: var(--text);
   line-height: 1.5;
 }
 
@@ -261,14 +261,14 @@
 
   border: none;
   border-radius: 5px;
-  background: #0284c7;
-  color: white;
+  background: var(--primary);
+  color: var(--bwhite);
   font-weight: 600;
   cursor: pointer;
 }
 
 .ep-form button:hover {
-  background: #0369a1;
+  background: var(--panel-light);
 }
 
 .ep-form button:disabled,
@@ -286,13 +286,13 @@
 }
 
 .ep-error-message {
-  background: #f8717115;
-  color: #f87171;
+  background: var(--popup);
+  color: var(--red);
 }
 
 .ep-success-message {
-  background: #2dd4bf15;
-  color: #2dd4bf;
+  background: var(--popup);
+  color: var(--green);
 }
 
 .ep-spinning {

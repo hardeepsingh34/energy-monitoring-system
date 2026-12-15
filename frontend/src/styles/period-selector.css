@@ -1,14 +1,14 @@
 
 .ps-panel,
 .ps-kpi-section {
-  --ps-bg: #0b1e32;
-  --ps-surface: #10263d;
-  --ps-border: #29445f;
-  --ps-muted: #94a3b8;
+  --ps-bg: var(--panel);
+  --ps-surface: var(--panel-light);
+  --ps-border: var(--border);
+  --ps-muted: var(--muted);
 
-  background: var(--ps-bg);
-  color: #e2e8f0;
-  border: 1px solid var(--ps-border);
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 15px;
   margin: 12px 0;
@@ -30,7 +30,7 @@
 }
 
 .ps-heading > svg {
-  color: #38bdf8;
+  color: var(--primary);
 }
 
 .ps-heading > div {
@@ -45,7 +45,7 @@
 
 .ps-heading small {
   font-size: 11px;
-  color: var(--ps-muted);
+  color: var(--muted);
 }
 
 .ps-controls {
@@ -55,9 +55,9 @@
 .ps-controls select,
 .ps-controls input,
 .ps-modal input {
-  background: #091728;
-  color: #e2e8f0;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 9px 12px;
   font-size: 13px;
@@ -69,7 +69,7 @@
 .ps-controls select:focus,
 .ps-controls input:focus,
 .ps-modal input:focus {
-  border-color: #38bdf8;
+  border-color: var(--primary);
 }
 
 .ps-controls button,
@@ -79,9 +79,9 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: #142b43;
-  color: #e2e8f0;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 9px 12px;
   cursor: pointer;
@@ -100,8 +100,8 @@
     1fr 1.3fr 2fr 0.8fr;
   align-items: center;
   gap: 20px;
-  background: var(--ps-surface);
-  border: 1px solid var(--ps-border);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 7px;
   padding: 13px;
   margin-top: 15px;
@@ -127,21 +127,21 @@
 .ps-shift-time span,
 .ps-remaining span {
   font-size: 11px;
-  color: var(--ps-muted);
+  color: var(--muted);
 }
 
 .ps-shift-time small {
-  color: #c4b5fd;
+  color: var(--purple);
   font-size: 10px;
 }
 
 .ps-active {
-  color: #4ade80;
+  color: var(--green);
   font-size: 11px;
 }
 
 .ps-completed {
-  color: #94a3b8;
+  color: var(--muted);
   font-size: 11px;
 }
 
@@ -154,13 +154,13 @@
 
 .ps-progress-track {
   height: 7px;
-  background: #29445f;
+  background: var(--panel-light);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .ps-progress-track > div {
-  background: #38bdf8;
+  background: var(--primary);
   height: 100%;
   border-radius: 10px;
   transition: width 250ms ease;
@@ -168,7 +168,7 @@
 
 .ps-note {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--muted);
   margin: 12px 0 0;
 }
 
@@ -185,15 +185,15 @@
 }
 
 .ps-warning {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.08);
-  border: 1px solid rgba(245, 158, 11, 0.2);
+  color: var(--amber);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
 }
 
 .ps-success {
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.08);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  color: var(--green);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
 }
 
 /* SHIFT KPI CARDS */
@@ -260,7 +260,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(0, 0, 0, 0.6);
+  background: var(--panel-light);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -271,9 +271,9 @@
   width: min(100%, 460px);
   max-height: 90dvh;
   overflow-y: auto;
-  background: #0b1e32;
-  color: #e2e8f0;
-  border: 1px solid #29445f;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 20px;
   color-scheme: dark;
@@ -295,7 +295,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: #142b43;
+  background: var(--panel-light);
   padding: 12px;
   border-radius: 6px;
   margin-top: 15px;
@@ -303,7 +303,7 @@
 
 .ps-modal-shift span {
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text);
 }
 
 .ps-modal form {
@@ -311,7 +311,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 18px 0;
-  border-bottom: 1px solid #29445f;
+  border-bottom: 1px solid var(--border);
 }
 
 .ps-modal label {
@@ -319,19 +319,19 @@
   flex-direction: column;
   gap: 7px;
   font-size: 12px;
-  color: #94a3b8;
+  color: var(--text);
 }
 
 .ps-modal form small {
-  color: #94a3b8;
+  color: var(--text);
   font-size: 11px;
   line-height: 1.5;
 }
 
 .ps-modal form button {
-  background: #0284c7;
-  border-color: #0284c7;
-  color: white;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--bwhite);
 }
 
 /* RESPONSIVE */

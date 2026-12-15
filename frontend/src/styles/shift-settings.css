@@ -1,12 +1,12 @@
 
 .ss-panel {
-  --ss-bg: #0b1e32;
-  --ss-surface: #10263d;
-  --ss-border: #29445f;
-  --ss-text: #e2e8f0;
-  --ss-muted: #94a3b8;
+  --ss-bg: var(--panel);
+  --ss-surface: var(--panel-light);
+  --ss-border: var(--border);
+  --ss-text: var(--text);
+  --ss-muted: var(--muted);
 
-  background: var(--ss-bg);
+  background: var(--panel);
   border: 1px solid var(--ss-border);
   border-radius: 10px;
   color: var(--ss-text);
@@ -35,7 +35,7 @@
 }
 
 .ss-heading > svg {
-  color: #38bdf8;
+  color: var(--primary);
 }
 
 .ss-heading h2 {
@@ -102,7 +102,7 @@
 .ss-panel input:not([type="checkbox"]) {
   width: 100%;
   min-width: 0;
-  background: #091728;
+  background: var(--panel);
   border: 1px solid var(--ss-border);
   border-radius: 6px;
   color: var(--ss-text);
@@ -112,7 +112,7 @@
 }
 
 .ss-panel input:focus {
-  border-color: #38bdf8;
+  border-color: var(--primary);
 }
 
 .ss-shift-list {
@@ -150,7 +150,7 @@
 }
 
 .ss-duration small {
-  color: #c4b5fd;
+  color: var(--purple);
   font-size: 11px;
 }
 
@@ -161,7 +161,7 @@
 }
 
 .ss-checkbox input {
-  accent-color: #0ea5e9;
+  accent-color: var(--primary);
   width: 16px;
   height: 16px;
 }
@@ -191,18 +191,18 @@
 }
 
 .ss-delete-button {
-  color: #f87171;
+  color: var(--red);
 }
 
 .ss-delete-button:hover:not(:disabled) {
-  background: rgba(239, 68, 68, 0.12);
+  background: var(--panel-light);
 }
 
 .ss-add-button {
   margin-top: 14px;
   background: transparent;
-  border: 1px dashed #38bdf8;
-  color: #38bdf8;
+  border: 1px dashed var(--primary);
+  color: var(--primary);
   padding: 10px 16px;
 }
 
@@ -252,15 +252,15 @@
 }
 
 .ss-warning {
-  color: #fbbf24;
-  background: rgba(245, 158, 11, 0.09);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  color: var(--amber);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
 }
 
 .ss-success {
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.09);
-  border: 1px solid rgba(34, 197, 94, 0.25);
+  color: var(--green);
+  background: var(--panel-light);
+  border: 1px solid var(--border);
 }
 
 .ss-footer {
@@ -280,15 +280,15 @@
 }
 
 .ss-save-button {
-  background: #0284c7;
-  color: white;
+  background: var(--primary);
+  color: var(--bwhite);
   border: none;
   padding: 11px 18px;
   white-space: nowrap;
 }
 
 .ss-save-button:hover:not(:disabled) {
-  background: #0369a1;
+  background: var(--panel);
 }
 
 .ss-history {

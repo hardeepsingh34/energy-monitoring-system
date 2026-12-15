@@ -1,194 +1,257 @@
-
 import {
-  Gauge,
-  Wifi,
-  WifiOff,
   Zap,
+  Gauge,
   Activity,
+  CalendarDays,
+  RefreshCw,
   ArrowUpRight,
+  ChartNoAxesColumnIncreasing,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
-import { useMeters } from "../hooks/useMeters";
-import { useNavigate } from "react-router-dom";
 
-function StatCard({
-  label,
-  value,
-  icon: Icon,
-  color,
-  description,
-  unit
-}) {
-  return (
-    <div className="overview-stat">
-       {/* <div className="label-value-container">
-        <div className={`stat-icon ${color}`}>
-        <Icon size={18} />
-      </div>
-      </div> */}
-   
-        <span>{label}</span>
-        <div className="value-container">
-          <strong>{value}</strong>
-          <span className="unit">{unit}</span>
-        </div>
-      </div>
-  );
-}
+import {
+  useOverviewData,
+  readParameter,
+} from "../hooks/useOverviewData";
+
+import {
+  formatNumber,
+  OverviewPanel,
+  StatCard,
+  LivePowerChart,
+  ElectricalParameters,
+  MeterStatusChart,
+  ConsumptionBarChart,
+  TopEnergyConsumers,
+  SystemStatus,
+} from "../components/overview/OverviewComponents";
+import PeriodSelector from
+  "../components/control-room/PeriodSelector";
+import "../styles/overview-dashboard.css";
+import MeterSelector from
+  "../components/overview/MeterSelector";
 
 export default function Overview() {
-  const {
-    meters,
-    onlineMeters,
-    totalDevices,
-    onlineDevices,
-    offlineDevices,
-    unavailableDevices,
-    cycleTimeMs,
-  } = useMeters();
+  const data = useOverviewData();
 
-  const navigate = useNavigate();
+  const today = data.consumption?.today;
 
-const handleMeterClick = (meter) => {
-  navigate(
-    `/meters?device=${encodeURIComponent(meter.device_id)}`
-  );
-};
-  const powerReadings = onlineMeters
-    .map((meter) => meter.parameters?.active_power)
-    .filter(
-      (parameter) =>
-        parameter?.quality === "good" &&
-        parameter.unit === "kW" &&
-        Number.isFinite(parameter.value)
-    );
+  const month =
+    data.consumption?.this_month;
 
-  const totalPower = powerReadings.reduce(
-    (sum, parameter) => sum + parameter.value,
-    0
-  );
+  const currentDate =
+    new Date().toLocaleDateString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  const isShift = data.isShiftMode;
 
+const consumption = isShift
+  ? data.shiftConsumption
+  : data.consumption?.today;
+
+const maximumDemand = isShift
+  ? data.shiftDemand?.maximum
+  : data.demand?.md_today;
+
+const performance = data.shiftPerformance;
   return (
-    <div className="page">
-      <div className="page-heading">
-          
+    <div className="ov-dashboard">
 
-        {/* <Link
-          to="/meters"
-          className="primary-button"
-        >
-          Live meters
-          <ArrowUpRight size={17} />
-        </Link> */}
-      </div>
+      {/* DASHBOARD TOOLBAR */}
 
-      <div className="overview-grid">
+      <div className="ov-toolbar">
+        <div className="ov-title">
+          <h1>Energy Overview</h1>
 
-        {/* <StatCard
-          label="Registered meters"
-          value={totalDevices}
-          icon={Gauge}
-          color="blue"
-          description="Configured devices"
-        /> */}
-
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-
-        <StatCard
-          label="Active power"
-          value={
-            powerReadings.length
-              ? `${totalPower.toFixed(3)}`
-              : "--"
-          }
-          icon={Zap}
-          color="amber"
-          description={
-            `${powerReadings.length}/${totalDevices} meters contributing`
-          }
-          unit="kW"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-        <StatCard
-          label="Online meters"
-          value={`${onlineDevices}/${totalDevices}`}
-          icon={Wifi}
-          color="green"
-          description="Active communication"
-        />
-
-      </div>
-
-      <section className="overview-panel">
-
-        <div className="panel-heading">
-          <h2>Registered Energy Meters</h2>
-
-          <span className="cycle-label">
-            <Activity size={16} />
-            {cycleTimeMs?.toFixed(0) ?? "--"} ms cycle
-          </span>
+         <p>
+  {data.meterSelection?.selectedNode
+    ? `Monitoring: ${
+        data.meterSelection.selectedNode.node_name
+      }`
+    : "Industrial Energy Monitoring"}
+</p>
         </div>
 
-        <div className="table-wrapper">
+        <div className="ov-toolbar-actions">
+          <div className="ov-date">
+            <CalendarDays size={15} />
+            {currentDate}
+          </div>
 
-          <table className="device-table">
+          <button
+            type="button"
+            className="ov-refresh-button"
+            onClick={() =>
+              data.refreshAnalytics?.()
+            }
+          >
+            <RefreshCw size={15} />
+            Refresh
+          </button>
+        </div>
+      </div>
+      {data.meterSelection && (
+  <MeterSelector
+    selection={data.meterSelection}
+  />
+  
+)}<PeriodSelector />
+     
+      {/* WARNINGS */}
+
+      {!data.mainMeterId && (
+        <div className="ov-notice">
+          Configure a main incomer in the
+          meter hierarchy to enable plant-level
+          energy analytics.
+
+          <Link to="/hierarchy">
+            Configure Hierarchy
+          </Link>
+        </div>
+      )}
+
+      {data.analyticsError && (
+        <div className="ov-notice">
+          Some historical analytics are currently
+          unavailable. Previously loaded values
+          may be outdated.
+        </div>
+      )}
+
+
+      {/* TOP KPI CARDS */}
+
+      <div className="ov-kpi-grid">
+
+        <StatCard
+          label="Total Energy (Today)"
+          value={today?.value}
+          unit="kWh"
+          icon={Zap}
+          color="#2563eb"
+          description={
+            today?.quality === "good"
+              ? "Today's consumption"
+              : "Recorded energy · Check coverage"
+          }
+        />
+
+        <StatCard
+          label="Monthly Consumption"
+          value={month?.value}
+          unit="kWh"
+          icon={CalendarDays}
+          color="#16a34a"
+          description={
+            month?.quality === "good"
+              ? "Current calendar month"
+              : "Recorded monthly energy"
+          }
+        />
+
+        <StatCard
+          label="Maximum Demand"
+          value={maximumDemand?.value}
+          unit="kW"
+          icon={ChartNoAxesColumnIncreasing}
+          color="#9333ea"
+          description="Today's valid demand peak"
+        />
+
+        <StatCard
+          label="Active Power"
+          value={data.activePower}
+          unit="kW"
+          icon={Activity}
+          color="#f59e0b"
+          description="Live main incomer"
+          trend={data.liveTrend}
+          dataKey="power"
+        />
+
+        <StatCard
+          label="Power Factor"
+          value={data.powerFactor}
+          icon={Gauge}
+          color="#0891b2"
+          description="Live main incomer"
+          trend={data.liveTrend}
+          dataKey="powerFactor"
+        />
+
+      </div>
+
+
+      {/* MAIN DASHBOARD GRID */}
+
+      <div className="ov-main-grid">
+
+        <LivePowerChart
+          data={data.liveTrend}
+        />
+
+        <ElectricalParameters
+          meter={data.mainMeter}
+        />
+
+        <MeterStatusChart
+          data={data.meterStatus}
+          total={data.totalDevices ?? 0}
+        />
+
+      </div>
+
+
+      {/* ANALYTICS GRID */}
+
+      <div className="ov-analytics-grid">
+
+        <ConsumptionBarChart
+          title="Daily Consumption (kWh)"
+          data={data.consumptionComparison}
+          color="#2563eb"
+          description="Today so far vs full yesterday"
+        />
+
+        <ConsumptionBarChart
+          title="Monthly Consumption (kWh)"
+          data={data.monthlyComparison}
+          color="#16a34a"
+          description="Month to date vs previous full month"
+        />
+
+        <TopEnergyConsumers
+          groups={data.topConsumers}
+        />
+
+        <SystemStatus data={data} />
+
+      </div>
+
+
+
+
+      {/* REGISTERED METERS */}
+
+      <OverviewPanel
+        title="Registered Energy Meters"
+        action={
+          <Link
+            to="/meters"
+            className="ov-link"
+          >
+            View All
+            <ArrowUpRight size={13} />
+          </Link>
+        }
+      >
+        <div className="ov-table-wrapper">
+          <table className="ov-device-table">
 
             <thead>
               <tr>
@@ -196,71 +259,88 @@ const handleMeterClick = (meter) => {
                 <th>IP Address</th>
                 <th>Frequency</th>
                 <th>Active Power</th>
-                <th>Parameters</th>
+                <th>Power Factor</th>
                 <th>Status</th>
               </tr>
             </thead>
 
             <tbody>
-
-              {meters.map((meter) => (
-                <tr
-  key={meter.device_id}
-  className="clickable-meter-row"
-  onClick={() => handleMeterClick(meter)}
-  tabIndex={0}
-  onKeyDown={(event) => {
-    if (event.key === "Enter") {
-      handleMeterClick(meter);
-    }
-  }}
->
+              {data.meters.map((meter) => (
+                <tr key={meter.device_id}>
 
                   <td>
-                    <strong>{meter.model}</strong>
-                    <small>{meter.manufacturer}</small>
+                    <Link
+                      className="ov-meter-link"
+                      to={`/meters?device=${encodeURIComponent(
+                        meter.device_id
+                      )}`}
+                    >
+                      <strong>
+                        {meter.device_name ||
+                          meter.model}
+                      </strong>
+
+                      <small>
+                        {meter.manufacturer}{" "}
+                        {meter.model}
+                      </small>
+                    </Link>
                   </td>
 
                   <td>{meter.ip_address}</td>
 
                   <td>
-                    {meter.parameters?.frequency?.value
-                      ?.toFixed(3) ?? "--"} Hz
+                    {formatNumber(
+                      readParameter(
+                        meter,
+                        "frequency",
+                        "Hz"
+                      )
+                    )} Hz
                   </td>
 
                   <td>
-                    {meter.parameters?.active_power?.value
-                      ?.toFixed(6) ?? "--"} kW
+                    {formatNumber(
+                      readParameter(
+                        meter,
+                        "active_power",
+                        "kW"
+                      )
+                    )} kW
                   </td>
 
                   <td>
-                    {Object.keys(
-                      meter.parameters ?? {}
-                    ).length}
+                    {formatNumber(
+                      readParameter(
+                        meter,
+                        "power_factor"
+                      ),
+                      3
+                    )}
                   </td>
 
                   <td>
-                    <span className={`meter-status ${meter.status}`}>
+                    <span
+                      className={`ov-device-status ${meter.status}`}
+                    >
+                      <i />
                       {meter.status}
                     </span>
                   </td>
 
                 </tr>
               ))}
-
             </tbody>
 
           </table>
 
-          {!meters.length && (
-            <div className="empty-state">
+          {!data.meters.length && (
+            <div className="ov-empty">
               No registered meters available.
             </div>
           )}
-
         </div>
-
-      </section>
+      </OverviewPanel>
 
     </div>
   );
