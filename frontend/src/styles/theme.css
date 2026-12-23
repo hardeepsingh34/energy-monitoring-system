@@ -39,7 +39,7 @@
 
 .theme-toggle.dark-mode .theme-toggle-slider {
   transform: translateX(40px);
-  background: #475569;
+  background: var(--panel);
 }
 
 .theme-toggle-icon {

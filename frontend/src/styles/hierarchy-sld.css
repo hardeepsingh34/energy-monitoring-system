@@ -1,4 +1,4 @@
-.hs-root{min-width:0;color:inherit}
+meter.hs-root{min-width:0;color:inherit}
 .hs-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .hs-toolbar button,.hs-toolbar select,.hs-toolbar a,.hs-expand,.hs-focus{
     background: var(--panel);
@@ -8,15 +8,32 @@
     padding:5px 8px;
     font:inherit;
     font-size:12px;cursor:pointer}
-.hs-scroll{overflow:auto;max-height:540px;min-height:180px;
-    background: var(--panel-light);
-    border:1px solid var(--border);border-radius:6px;margin-top:8px}
+.hs-scroll{
+    overflow:auto;
+    max-height:540px;
+    min-height:180px;
+    background: var(--panel);
+    border:1px solid var(--border);
+    border-radius:6px;margin-top:8px}
+    /* Scrollbar width and height */
+::-webkit-scrollbar {
+  width: 100%;
+  background: var(--panel-light); 
+}
+ .hs-scroll > ::-webkit-scrollbar-track {
+  border-radius: 10px;
+}
+/* Scrollbar moving part */
+::-webkit-scrollbar-thumb {
+  background: var(--gray);
+  border-radius: 10px;
+}
 .hs-canvas{position:absolute;transform-origin:top left}
 .hs-wires{position:absolute;inset:0;pointer-events:none}
 .hs-wires path{fill:none;stroke:var(--muted);stroke-width:1.5}
 .hs-node{position:absolute;
     width:180px;height:110px;
-    background: var(--panel);
+    background: var(--hs-meter);
     border:1px solid var(--border);
     border-radius:6px;box-sizing:border-box;text-align:center;color:var(--bwhite)}
 .hs-reading{

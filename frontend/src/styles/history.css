@@ -82,7 +82,7 @@
 }
 
 .history-presets button:hover {
-  background: #12334a;
+  background: var(--panel-light);
   color: var(--primary);
   border-color: var(--primary);
 }
@@ -130,7 +130,7 @@
 }
 
 .history-parameter-option:hover {
-  border-color: #475569;
+  border-color:  var(--border);
 }
 
 .history-parameter-option.selected {
@@ -142,7 +142,7 @@
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-  accent-color: #38bdf8;
+  accent-color: var(--primary);
   border: 1px solid var(--border);
 }
 
@@ -209,14 +209,14 @@
   width: 70px;
   height: 5px;
 
-  background: #253349;
+  background: var(--panel);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .quality-fill {
   height: 100%;
-  background: #38bdf8;
+  background: var(--primary);
   border: 1px solid var(--border);
   border-radius: 10px;
 }

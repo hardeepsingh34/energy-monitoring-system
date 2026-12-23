@@ -1,25 +1,47 @@
-
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, HTTPException
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Depends
+)
 
 from app.services.consumption_service import (
     ConsumptionService
 )
 
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED CONSUMPTION ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/history",
-    tags=["Energy Consumption"]
+    tags=["Energy Consumption"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.ANALYTICS_VIEW
+            )
+        )
+    ]
 )
 
 consumption_service = ConsumptionService(
     max_gap_seconds=15
 )
 
+
+# ==========================================
+# VALIDATE TIME RANGE AND TIMEZONE
+# ==========================================
 
 def validate_time_range(
     start_time,
@@ -89,6 +111,10 @@ def validate_time_range(
     return start_time, end_time
 
 
+# ==========================================
+# ENERGY CONSUMPTION
+# ==========================================
+
 @router.get("/consumption")
 async def get_consumption(
 
@@ -120,6 +146,10 @@ async def get_consumption(
         **data
     }
 
+
+# ==========================================
+# ENERGY CONSUMPTION TRENDS
+# ==========================================
 
 @router.get("/consumption/trends")
 async def get_consumption_trends(

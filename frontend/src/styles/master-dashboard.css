@@ -110,11 +110,7 @@
   border-top: 2px solid var(--accent);
   border-radius: 6px;
 
-  background: linear-gradient(
-    135deg,
-    #142a42,
-    #102036
-  );
+  background: var(--panel);
 
   transition:
     border-color 150ms ease,
@@ -244,9 +240,9 @@
 }
 
 .md-delete-button {
-  background: #371f2c;
-  border-color: #783749;
-  color: #fca5a5;
+  background: var(--brown);
+  border-color: var(--border);
+  color: var(--red);
 }
 
 .md-dashboard button:disabled {
@@ -381,7 +377,7 @@
   width: 100%;
   min-width: 0;
   padding: 11px;
-  border: 1px solid #355673;
+  border: 1px solid var(--border);
   border-radius: 5px;
   background: var(--panel);
   color: var(--text);
@@ -427,7 +423,7 @@
   padding: 10px;
   border: 1px solid var(--brown);
   border-radius: 5px;
-  background: var(brown);
+  background: var(--brown);
   color: var(--text);
   font-size: 12px;
 }

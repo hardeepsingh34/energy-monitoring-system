@@ -1,80 +1,42 @@
 
 import { NavLink } from "react-router-dom";
-import { Bell, Monitor } from "lucide-react";
-import {
-  Zap,
-  LayoutDashboard,
-  Gauge,
-  ChartNoAxesCombined,
-  FileDown,
-  Network,
-  Settings,
-  X,
-} from "lucide-react";
 
-const navigation = [
-  {
-    name: "Overview",
-    path: "/",
-    icon: LayoutDashboard,
-  },
-  {
-  path: "/control-room",
-  name: "Control Room",
-  icon: Monitor,
-},
+import { Zap, X } from "lucide-react";
 
-  {
-    name: "Live Meters",
-    path: "/meters",
-    icon: Gauge,
-  },
+import { navigation } from "../../config/navigationConfig";
 
-    {
-    name: "Reports",
-    path: "/reports",
-    icon: FileDown,
-  },
-   {
-    name: "Alerts",
-    path: "/alerts",
-    icon: Bell,
-  },
-    {
-    name: "Consumption",
-    path: "/consumption",
-    icon: Zap,
-  },
+import { useAuth } from "../../hooks/useAuth";
 
-   {
-    name: "Historical Trends",
-    path: "/history",
-    icon: ChartNoAxesCombined,
-  },
-  {
-  name: "Meter Hierarchy",
-  path: "/hierarchy",
-  icon: Network,
-},
-  {
-    name: "Device Management",
-    path: "/devices",
-    icon: Network,
-  },
-  {
-    name: "Settings",
-    path: "/settings",
-    icon: Settings,
-  },
-];
 
 export default function Sidebar({ open, onClose }) {
+
+ const { hasPermission, role } = useAuth();
+
+const visibleNavigation = navigation.filter((item) => {
+
+  const permissionAllowed =
+    !item.permission ||
+    hasPermission(item.permission);
+
+  const roleAllowed =
+    !item.roles ||
+    item.roles.includes(role);
+
+  return permissionAllowed && roleAllowed;
+
+});
+
+
   return (
-    <aside  className={`sidebar ${open ? "open" : ""}`}
+
+    <aside
+      className={`sidebar ${open ? "open" : ""}`}
       inert={!open}
-      aria-hidden={!open}>
+      aria-hidden={!open}
+    >
 
       <div className="brand">
+
         <div className="brand-icon">
           <Zap size={26} />
         </div>
@@ -91,38 +53,53 @@ export default function Sidebar({ open, onClose }) {
         >
           <X size={20} />
         </button>
+
       </div>
+
 
       <div className="navigation-label">
         MONITORING
       </div>
 
+
       <nav className="navigation">
-        {navigation.map(({ name, path, icon: Icon }) => (
-          <NavLink
-            key={path}
-            to={path}
-            end={path === "/"}
-            
-            className={({ isActive }) =>
-              `nav-link ${isActive ? "active" : ""}`
-            }
-          >
-            <Icon size={19} />
-            <span>{name}</span>
-          </NavLink>
-        ))}
+
+        {visibleNavigation.map(
+          ({ name, path, icon: Icon }) => (
+
+            <NavLink
+              key={path}
+              to={path}
+              end={path === "/"}
+              className={({ isActive }) =>
+                `nav-link ${isActive ? "active" : ""}`
+              }
+            >
+
+              <Icon size={19} />
+
+              <span>{name}</span>
+
+            </NavLink>
+
+          )
+        )}
+
       </nav>
 
+
       <div className="sidebar-footer">
+
         <span className="status-dot green" />
 
         <div>
           <strong>Industrial IoT Platform</strong>
           <small>Version 1.0.0</small>
         </div>
+
       </div>
 
     </aside>
+
   );
 }

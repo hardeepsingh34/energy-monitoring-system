@@ -1,21 +1,45 @@
-
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Query,
+    Depends
+)
+
 from fastapi.responses import StreamingResponse
 
 from app.services.export_service import ExportService
 
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED EXPORT ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/history",
-    tags=["Data Export"]
+    tags=["Data Export"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.REPORT_EXPORT
+            )
+        )
+    ]
 )
 
 export_service = ExportService()
 
+
+# ==========================================
+# EXPORT HISTORICAL DATA
+# ==========================================
 
 @router.get("/export")
 async def export_history(

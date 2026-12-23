@@ -58,6 +58,19 @@ from app.api.shift_analytics_routes import (
 from app.api.shift_performance_routes import (
     router as shift_performance_router,
 )
+from app.api.auth_routes import (
+    router as auth_router
+)
+from app.api.rbac_test_routes import (
+    router as rbac_test_router
+)
+from fastapi import Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from app.api.user_routes import router as user_router
+from app.api.alert_rule_routes import (
+    router as alert_rule_router,
+)
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -157,24 +170,58 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[
-        "http://localhost:5173",
-        "http://127.0.0.1:5173",
-        "http://192.168.43.100:5173",
-    ],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+@app.exception_handler(RequestValidationError)
+async def validation_exception_handler(
+    request: Request,
+    exc: RequestValidationError,
+):
 
+    errors = []
+
+    for error in exc.errors():
+
+        errors.append({
+            "loc": list(error.get("loc", [])),
+            "msg": error.get("msg", "Invalid input"),
+            "type": error.get("type", "validation_error"),
+        })
+
+    return JSONResponse(
+        status_code=422,
+        content={"detail": errors},
+        headers={"Cache-Control": "no-store"},
+    )
+app.add_middleware(
+
+    CORSMiddleware,
+
+    allow_origins=settings.AUTH_ALLOWED_ORIGINS,
+
+    allow_credentials=True,
+
+    allow_methods=[
+        "GET",
+        "POST",
+        "PUT",
+        "PATCH",
+        "DELETE",
+        "OPTIONS"
+    ],
+
+    allow_headers=[
+        "Authorization",
+        "Content-Type",
+        "X-CSRF-Protection"
+    ]
+
+)
+app.include_router(auth_router)
+app.include_router(user_router)
+app.include_router(router)
+app.include_router(websocket_router)
 
 logger = setup_logging()
 
-app.include_router(router)
-
-app.include_router(websocket_router)
 app.include_router(history_router)
 app.include_router(dashboard_router)
 app.include_router(analytics_router)
@@ -190,6 +237,8 @@ app.include_router(energy_performance_router)
 app.include_router(shift_router)
 app.include_router(shift_analytics_router)
 app.include_router(shift_performance_router)
+app.include_router(rbac_test_router)
+app.include_router(alert_rule_router)
 
 @app.get("/")
     

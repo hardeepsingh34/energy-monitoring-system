@@ -63,9 +63,12 @@
   font-size: 13px;
   min-width: 0;
   outline: none;
-  color-scheme: dark;
 }
 
+.ps-controls select > option{
+  background-color: var(--option-color);
+  border-radius: 20px;
+}
 .ps-controls select:focus,
 .ps-controls input:focus,
 .ps-modal input:focus {

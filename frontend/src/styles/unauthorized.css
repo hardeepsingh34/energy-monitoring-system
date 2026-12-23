@@ -1,0 +1,238 @@
+
+.iot-unauthorized-page {
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 24px;
+
+  background: #080e19;
+
+  color: #f1f5f9;
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    sans-serif;
+}
+
+
+.iot-unauthorized-content {
+
+  width: 100%;
+  max-width: 480px;
+
+  text-align: center;
+}
+
+
+.iot-unauthorized-icon {
+
+  width: 96px;
+  height: 96px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto 28px;
+
+  border: 1px solid rgba(248, 113, 113, 0.25);
+
+  border-radius: 24px;
+
+  background: rgba(239, 68, 68, 0.08);
+
+  color: #f87171;
+}
+
+
+.iot-unauthorized-code {
+
+  display: inline-block;
+
+  color: #f87171;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  letter-spacing: 3px;
+}
+
+
+.iot-unauthorized-content h1 {
+
+  margin: 12px 0;
+
+  font-size: clamp(32px, 5vw, 44px);
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  color: #f1f5f9;
+}
+
+
+.iot-unauthorized-description {
+
+  color: #94a3b8;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  margin: 15px 0 25px;
+}
+
+
+.iot-unauthorized-account {
+
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding: 18px;
+
+  border: 1px solid #263448;
+
+  border-radius: 10px;
+
+  background: #101827;
+
+  text-align: left;
+}
+
+
+.iot-unauthorized-account > svg {
+
+  color: #94a3b8;
+
+  flex-shrink: 0;
+}
+
+
+.iot-unauthorized-account strong {
+
+  display: block;
+
+  font-size: 14px;
+
+  color: #e2e8f0;
+
+  margin-bottom: 5px;
+}
+
+
+.iot-unauthorized-account span {
+
+  display: block;
+
+  font-size: 12px;
+
+  color: #94a3b8;
+
+  text-transform: capitalize;
+}
+
+
+.iot-unauthorized-help {
+
+  color: #94a3b8;
+
+  font-size: 12px;
+
+  line-height: 1.7;
+
+  margin: 22px 0;
+}
+
+
+.iot-unauthorized-actions {
+
+  display: flex;
+
+  gap: 12px;
+}
+
+
+.iot-unauthorized-actions button {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  flex: 1;
+
+  min-height: 45px;
+
+  padding: 12px;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+
+.iot-unauthorized-secondary {
+
+  border: 1px solid #334155;
+
+  background: #101827;
+
+  color: #e2e8f0;
+}
+
+
+.iot-unauthorized-secondary:hover {
+
+  background: #1e293b;
+}
+
+
+.iot-unauthorized-primary {
+
+  border: 1px solid transparent;
+
+  background: #0f766e;
+
+  color: #ffffff;
+}
+
+
+.iot-unauthorized-primary:hover {
+
+  background: #0d9488;
+}
+
+
+.iot-unauthorized-actions button:focus-visible {
+
+  outline: 2px solid #2dd4bf;
+
+  outline-offset: 3px;
+}
+
+
+@media (max-width: 400px) {
+
+  .iot-unauthorized-actions {
+
+    flex-direction: column;
+  }
+}

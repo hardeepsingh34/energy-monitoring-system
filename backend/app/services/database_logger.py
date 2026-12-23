@@ -9,7 +9,9 @@ from sqlalchemy.dialects.postgresql import insert
 from app.database import AsyncSessionLocal
 from app.models.device import Device
 from app.models.meter_reading import MeterReading
+import time
 
+from ipaddress import ip_address
 
 logger = logging.getLogger(__name__)
 
@@ -42,6 +44,14 @@ class DatabaseLogger:
                 "Logging interval must be positive"
             )
 
+
+        self.last_write_time_ms = 0.0
+        self.average_write_time_ms = 0.0
+        self.max_write_time_ms = 0.0
+        self.successful_writes = 0
+        self.total_write_time_ms = 0.0
+
+        self.write_lock = asyncio.Lock()
         self.data_collector = data_collector
         self.logging_interval = logging_interval
 
@@ -191,71 +201,116 @@ class DatabaseLogger:
 
     async def save_snapshot(self):
 
-        snapshot = (
-            self.data_collector.get_latest_snapshot()
-        )
+        async with self.write_lock:
 
-        if not snapshot:
-            return 0
+            started_at = time.perf_counter()
 
-        cycle = snapshot["cycle_count"]
+            snapshot = (
+                self.data_collector.get_latest_snapshot()
+            )
 
-        if cycle == self.last_saved_cycle:
-            return 0
+            if not snapshot:
+                return 0
 
-        devices = snapshot.get("devices", [])
+            cycle = snapshot["cycle_count"]
 
-        if not devices:
-            return 0
+            if cycle == self.last_saved_cycle:
+                return 0
 
-        timestamp = datetime.fromisoformat(
-            snapshot["timestamp"]
-        )
+            devices = snapshot.get("devices", [])
 
-        rows = []
+            if not devices:
+                return 0
 
-        async with AsyncSessionLocal() as session:
+            timestamp = datetime.fromisoformat(
+                snapshot["timestamp"]
+            )
 
-            async with session.begin():
+            rows = []
 
-                for device_snapshot in devices:
+            async with AsyncSessionLocal() as session:
 
-                    device_id = await self.register_device(
-                        session,
-                        device_snapshot
+                async with session.begin():
+
+                    registered_devices = (
+                        await self.register_devices_bulk(
+                            session,
+                            devices
+                        )
                     )
 
-                    row = self.prepare_reading(
-                        device_id,
-                        device_snapshot,
-                        timestamp
-                    )
+                    for device_snapshot in devices:
 
-                    rows.append(row)
+                        endpoint = self.get_endpoint(
+                            device_snapshot["device"]
+                        )
 
-                if rows:
+                        device_id = registered_devices.get(
+                            endpoint
+                        )
 
-                    await session.execute(
-                        insert(MeterReading),
-                        rows
-                    )
+                        if device_id is None:
+                            continue
 
-        self.last_saved_cycle = cycle
+                        row = self.prepare_reading(
+                            device_id,
+                            device_snapshot,
+                            timestamp
+                        )
 
-        self.last_saved_at = timestamp.isoformat()
+                        rows.append(row)
 
-        self.total_saved += len(rows)
+                    if rows:
 
-        self.last_error = None
+                        await session.execute(
+                            insert(MeterReading),
+                            rows
+                        )
 
-        print(
-            f"Database: Saved {len(rows)} meter records"
-            f" | Total: {self.total_saved}"
-            f" | {timestamp.isoformat()}"
-        )
+            # Transaction committed successfully.
 
-        return len(rows)
+            elapsed_ms = (
+                time.perf_counter() - started_at
+            ) * 1000
 
+            self.last_write_time_ms = round(
+                elapsed_ms, 2
+            )
+
+            self.successful_writes += 1
+
+            self.total_write_time_ms += elapsed_ms
+
+            self.average_write_time_ms = round(
+                self.total_write_time_ms
+                / self.successful_writes,
+                2
+            )
+
+            self.max_write_time_ms = max(
+                self.max_write_time_ms,
+                self.last_write_time_ms
+            )
+
+            self.last_saved_cycle = cycle
+
+            self.last_saved_at = timestamp.isoformat()
+
+            self.total_saved += len(rows)
+
+            self.last_error = None
+
+            print(
+                f"Database | "
+                f"Saved: {len(rows)} | "
+                f"Total: {self.total_saved} | "
+                f"Write: {self.last_write_time_ms} ms | "
+                f"Avg: {self.average_write_time_ms} ms | "
+                f"Max: {self.max_write_time_ms} ms"
+            )
+
+            return len(rows)
+        
     async def logging_loop(self):
 
         loop = asyncio.get_running_loop()
@@ -333,9 +388,125 @@ class DatabaseLogger:
 
         return {
             "running": self.running,
-            "logging_interval": self.logging_interval,
-            "total_saved": self.total_saved,
-            "failed_writes": self.failed_writes,
-            "last_saved_at": self.last_saved_at,
-            "last_error": self.last_error
+
+            "logging_interval":
+                self.logging_interval,
+
+            "total_saved":
+                self.total_saved,
+
+            "successful_writes":
+                self.successful_writes,
+
+            "failed_writes":
+                self.failed_writes,
+
+            "last_saved_at":
+                self.last_saved_at,
+
+            "last_error":
+                self.last_error,
+
+            "last_write_time_ms":
+                self.last_write_time_ms,
+
+            "average_write_time_ms":
+                self.average_write_time_ms,
+
+            "max_write_time_ms":
+                self.max_write_time_ms
         }
+    @staticmethod
+    def get_endpoint(device):
+
+        return (
+            str(ip_address(str(device["ip_address"]))),
+            int(device.get("port", 502)),
+            int(device.get("unit_id", 1))
+        )
+
+
+    async def register_devices_bulk(
+        self,
+        session,
+        snapshots
+    ):
+
+        devices = {}
+
+        for snapshot in snapshots:
+
+            device = snapshot["device"]
+
+            endpoint = self.get_endpoint(device)
+
+            devices[endpoint] = {
+                "device_name": device.get(
+                    "device_name",
+                    device.get(
+                        "model_name",
+                        "Unknown Meter"
+                    )
+                ),
+                "manufacturer": device.get(
+                    "manufacturer",
+                    "Unknown"
+                ),
+                "model": device.get(
+                    "model_name",
+                    "Unknown"
+                ),
+                "ip_address": endpoint[0],
+                "port": endpoint[1],
+                "unit_id": endpoint[2],
+                "protocol": device.get(
+                    "protocol",
+                    "Modbus TCP"
+                ),
+                "driver_id": snapshot["driver_id"],
+                "enabled": True
+            }
+
+        if not devices:
+            return {}
+
+        statement = insert(Device).values(
+            list(devices.values())
+        )
+
+        statement = statement.on_conflict_do_update(
+            constraint="uq_device_endpoint",
+            set_={
+                "manufacturer":
+                    statement.excluded.manufacturer,
+
+                "model":
+                    statement.excluded.model,
+
+                "driver_id":
+                    statement.excluded.driver_id
+            }
+        ).returning(
+            Device.device_id,
+            Device.ip_address,
+            Device.port,
+            Device.unit_id,
+            Device.enabled
+        )
+
+        result = await session.execute(statement)
+
+        registered_devices = {}
+
+        for row in result:
+
+            endpoint = (
+                str(ip_address(str(row.ip_address))),
+                row.port,
+                row.unit_id
+            )
+
+            if row.enabled:
+                registered_devices[endpoint] = row.device_id
+
+        return registered_devices

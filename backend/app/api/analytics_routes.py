@@ -1,19 +1,42 @@
-
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Query,
+    Depends
+)
 
 from app.services.analytics_service import AnalyticsService
 
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED ANALYTICS ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/history",
-    tags=["Historical Analytics"]
+    tags=["Historical Analytics"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.ANALYTICS_VIEW
+            )
+        )
+    ]
 )
 
 analytics_service = AnalyticsService()
 
+
+# ==========================================
+# SUPPORTED AGGREGATION INTERVALS
+# ==========================================
 
 INTERVAL_SECONDS = {
     "1m": 60,
@@ -26,6 +49,10 @@ INTERVAL_SECONDS = {
     "1d": 86400
 }
 
+
+# ==========================================
+# VALIDATE TIME RANGE
+# ==========================================
 
 def validate_time_range(
     start_time,
@@ -67,6 +94,10 @@ def validate_time_range(
     return start_time, end_time
 
 
+# ==========================================
+# VALIDATE REQUESTED PARAMETERS
+# ==========================================
+
 def parse_parameters(parameters):
 
     names = list(dict.fromkeys(
@@ -84,6 +115,10 @@ def parse_parameters(parameters):
 
     return names
 
+
+# ==========================================
+# HISTORICAL TRENDS
+# ==========================================
 
 @router.get("/trends")
 async def get_trends(
@@ -151,6 +186,10 @@ async def get_trends(
             detail=str(error)
         )
 
+
+# ==========================================
+# HISTORICAL SUMMARY
+# ==========================================
 
 @router.get("/summary")
 async def get_summary(

@@ -112,7 +112,7 @@
     overflow-wrap:anywhere; 
 }
 .reports-warning { 
-    color:#fde68a; 
+    color: var(--amber); 
     background: var(--panel); 
     padding:12px; 
     border-radius:7px; 

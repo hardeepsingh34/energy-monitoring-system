@@ -1,0 +1,908 @@
+
+/* =========================================================
+   LOGIN PAGE VARIABLES
+========================================================= */
+
+.iot-login-page,
+.iot-auth-loading {
+
+  --login-bg: #080e19;
+  --login-panel: #101827;
+  --login-input: #0b1321;
+  --login-border: #263448;
+  --login-text: #f1f5f9;
+  --login-muted: #94a3b8;
+  --login-accent: #14b8a6;
+  --login-accent-hover: #0d9488;
+
+  color: var(--login-text);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    sans-serif;
+}
+
+
+.iot-login-page *,
+.iot-login-page *::before,
+.iot-login-page *::after {
+
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PAGE LAYOUT
+========================================================= */
+
+.iot-login-page {
+
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 32px;
+
+  background:
+    radial-gradient(
+      ellipse at 15% 10%,
+      rgba(20, 184, 166, 0.07),
+      transparent 45%
+    ),
+    var(--login-bg);
+}
+
+
+.iot-login-shell {
+
+  display: grid;
+
+  grid-template-columns: 1.1fr 1fr;
+
+  width: 100%;
+  max-width: 1150px;
+
+  min-height: 690px;
+
+  border: 1px solid var(--login-border);
+
+  border-radius: 18px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.35);
+}
+
+
+/* =========================================================
+   BRANDING PANEL
+========================================================= */
+
+.iot-login-brand {
+
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 42px;
+
+  overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(20, 184, 166, 0.14),
+      transparent 65%
+    ),
+    linear-gradient(
+      145deg,
+      #142338,
+      #0b1524
+    );
+
+  border-right: 1px solid var(--login-border);
+}
+
+
+.iot-login-grid {
+
+  position: absolute;
+
+  inset: 0;
+
+  pointer-events: none;
+
+  opacity: 0.12;
+
+  background-image:
+    linear-gradient(
+      rgba(148, 163, 184, 0.25) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      rgba(148, 163, 184, 0.25) 1px,
+      transparent 1px
+    );
+
+  background-size: 35px 35px;
+}
+
+
+.iot-brand-content,
+.iot-brand-footer {
+
+  position: relative;
+
+  z-index: 1;
+}
+
+
+.iot-brand-logo {
+
+  display: flex;
+  align-items: center;
+
+  margin-bottom: 35px;
+}
+
+
+.iot-brand-logo img {
+
+  display: block;
+
+  max-width: 170px;
+  max-height: 65px;
+
+  object-fit: contain;
+}
+
+
+.iot-brand-label {
+
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  color: #5eead4;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  letter-spacing: 2px;
+
+  margin-bottom: 16px;
+}
+
+
+.iot-login-brand h1 {
+
+  margin: 0;
+
+  font-size: clamp(30px, 3.4vw, 48px);
+
+  line-height: 1.15;
+
+  font-weight: 700;
+
+  letter-spacing: -1.5px;
+
+  color: var(--login-text);
+}
+
+
+.iot-login-brand h1 span {
+
+  display: block;
+
+  color: #2dd4bf;
+}
+
+
+.iot-brand-description {
+
+  margin: 20px 0;
+
+  max-width: 430px;
+
+  font-size: 14px;
+
+  line-height: 1.8;
+
+  color: var(--login-muted);
+}
+
+
+/* =========================================================
+   ENERGY VISUALIZATION
+========================================================= */
+
+.iot-energy-visual {
+
+  width: 100%;
+
+  margin: 25px 0;
+}
+
+
+.iot-energy-visual svg {
+
+  display: block;
+
+  width: 100%;
+  height: auto;
+}
+
+
+.iot-chart-grid {
+
+  stroke: #334155;
+
+  stroke-width: 0.6;
+
+  opacity: 0.7;
+}
+
+
+.iot-chart-line {
+
+  fill: none;
+
+  stroke: #2dd4bf;
+
+  stroke-width: 2.5;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   FEATURES
+========================================================= */
+
+.iot-login-features {
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 18px;
+}
+
+
+.iot-login-feature {
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+}
+
+
+.iot-feature-icon {
+
+  width: 40px;
+  height: 40px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid rgba(45, 212, 191, 0.18);
+
+  border-radius: 9px;
+
+  background: rgba(45, 212, 191, 0.07);
+
+  color: #2dd4bf;
+}
+
+
+.iot-login-feature strong {
+
+  display: block;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #e2e8f0;
+
+  margin-bottom: 4px;
+}
+
+
+.iot-login-feature span {
+
+  display: block;
+
+  font-size: 12px;
+
+  color: var(--login-muted);
+}
+
+
+.iot-brand-footer {
+
+  margin-top: 32px;
+
+  font-size: 11px;
+
+  color: var(--login-muted);
+
+  letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   LOGIN FORM PANEL
+========================================================= */
+
+.iot-login-panel {
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  position: relative;
+
+  padding: 48px;
+
+  background: var(--login-panel);
+}
+
+
+.iot-login-form-container {
+
+  width: 100%;
+
+  max-width: 380px;
+
+  margin: auto;
+}
+
+
+.iot-login-security-icon {
+
+  width: 58px;
+  height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(45, 212, 191, 0.2);
+
+  background: rgba(45, 212, 191, 0.07);
+
+  color: #2dd4bf;
+
+  margin-bottom: 25px;
+}
+
+
+.iot-login-eyebrow {
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.8px;
+
+  color: #5eead4;
+
+  margin-bottom: 10px;
+}
+
+
+.iot-login-form-container h2 {
+
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  letter-spacing: -1px;
+
+  color: var(--login-text);
+}
+
+
+.iot-login-subtitle {
+
+  margin: 10px 0 32px;
+
+  color: var(--login-muted);
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+
+/* =========================================================
+   INPUT FIELDS
+========================================================= */
+
+.iot-login-field {
+
+  margin-bottom: 22px;
+}
+
+
+.iot-login-field label {
+
+  display: block;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  margin-bottom: 9px;
+
+  color: #cbd5e1;
+}
+
+
+.iot-input-wrapper {
+
+  display: flex;
+  align-items: center;
+
+  position: relative;
+
+  border: 1px solid var(--login-border);
+
+  border-radius: 8px;
+
+  background: var(--login-input);
+
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+
+.iot-input-wrapper:focus-within {
+
+  border-color: var(--login-accent);
+
+  box-shadow:
+    0 0 0 3px rgba(20, 184, 166, 0.1);
+}
+
+
+.iot-input-icon {
+
+  position: absolute;
+
+  left: 14px;
+
+  color: #64748b;
+
+  pointer-events: none;
+}
+
+
+.iot-input-wrapper input {
+
+  width: 100%;
+  min-width: 0;
+
+  height: 52px;
+
+  padding: 0 44px;
+
+  border: none;
+  outline: none;
+
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: var(--login-text);
+
+  font-family: inherit;
+  font-size: 14px;
+}
+
+
+.iot-input-wrapper input::placeholder {
+
+  color: #64748b;
+}
+
+
+.iot-input-wrapper input:disabled {
+
+  opacity: 0.65;
+
+  cursor: not-allowed;
+}
+
+
+.iot-input-wrapper input:-webkit-autofill {
+
+  -webkit-text-fill-color: #f1f5f9;
+
+  -webkit-box-shadow:
+    0 0 0 1000px #0b1321 inset;
+}
+
+
+/* =========================================================
+   PASSWORD VISIBILITY
+========================================================= */
+
+.iot-password-toggle {
+
+  position: absolute;
+
+  right: 12px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #94a3b8;
+
+  cursor: pointer;
+}
+
+
+.iot-password-toggle:hover {
+
+  color: #2dd4bf;
+}
+
+
+.iot-password-toggle:focus-visible {
+
+  outline: 2px solid var(--login-accent);
+
+  border-radius: 4px;
+}
+
+
+/* =========================================================
+   LOGIN BUTTON
+========================================================= */
+
+.iot-login-button {
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  min-height: 52px;
+
+  padding: 14px;
+
+  margin-top: 8px;
+
+  border: 1px solid transparent;
+
+  border-radius: 8px;
+
+  background: #0f766e;
+
+  color: #ffffff;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s,
+    box-shadow 0.2s,
+    transform 0.2s;
+}
+
+
+.iot-login-button:hover:not(:disabled) {
+
+  background: var(--login-accent-hover);
+
+  box-shadow:
+    0 5px 20px rgba(20, 184, 166, 0.18);
+}
+
+
+.iot-login-button:active:not(:disabled) {
+
+  transform: translateY(1px);
+}
+
+
+.iot-login-button:focus-visible {
+
+  outline: 2px solid #5eead4;
+
+  outline-offset: 3px;
+}
+
+
+.iot-login-button:disabled {
+
+  opacity: 0.5;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   ERROR MESSAGE
+========================================================= */
+
+.iot-login-error {
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding: 13px;
+
+  margin-bottom: 22px;
+
+  border: 1px solid rgba(248, 113, 113, 0.25);
+
+  border-radius: 8px;
+
+  background: rgba(239, 68, 68, 0.08);
+
+  color: #fca5a5;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+.iot-login-error svg {
+
+  flex-shrink: 0;
+}
+
+
+/* =========================================================
+   SECURITY NOTICE AND FOOTER
+========================================================= */
+
+.iot-login-notice {
+
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding-top: 24px;
+
+  margin-top: 26px;
+
+  border-top: 1px solid var(--login-border);
+
+  color: var(--login-muted);
+}
+
+
+.iot-login-notice svg {
+
+  flex-shrink: 0;
+
+  color: #64748b;
+}
+
+
+.iot-login-notice p {
+
+  margin: 0;
+
+  font-size: 11px;
+
+  line-height: 1.7;
+}
+
+
+.iot-login-footer {
+
+  margin-top: 35px;
+
+  text-align: center;
+
+  color: #94a3b8;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   SESSION LOADING SCREEN
+========================================================= */
+
+.iot-auth-loading {
+
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 14px;
+
+  background: var(--login-bg);
+}
+
+
+.iot-auth-loading svg {
+
+  color: var(--login-accent);
+}
+
+
+.iot-auth-loading h3 {
+
+  margin: 0;
+
+  font-size: 18px;
+}
+
+
+.iot-auth-loading p {
+
+  margin: 0;
+
+  color: var(--login-muted);
+
+  font-size: 13px;
+}
+
+
+.iot-login-spinner {
+
+  animation: iot-login-spin 0.8s linear infinite;
+}
+
+
+@keyframes iot-login-spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 1000px) {
+
+  .iot-login-page {
+
+    padding: 20px;
+  }
+
+  .iot-login-brand,
+  .iot-login-panel {
+
+    padding: 30px;
+  }
+
+  .iot-login-shell {
+
+    min-height: 620px;
+  }
+}
+
+
+@media (max-width: 760px) {
+
+  .iot-login-shell {
+
+    grid-template-columns: 1fr;
+
+    max-width: 480px;
+  }
+
+  .iot-login-brand {
+
+    padding: 25px;
+
+    border-right: none;
+
+    border-bottom: 1px solid var(--login-border);
+  }
+
+  .iot-brand-logo {
+
+    margin-bottom: 20px;
+  }
+
+  .iot-login-brand h1 {
+
+    font-size: 28px;
+  }
+
+  .iot-login-brand h1 span {
+
+    display: inline;
+  }
+
+  .iot-brand-description {
+
+    margin-bottom: 0;
+
+    font-size: 12px;
+  }
+
+  .iot-energy-visual,
+  .iot-login-features,
+  .iot-brand-footer {
+
+    display: none;
+  }
+
+  .iot-login-panel {
+
+    padding: 30px 25px;
+  }
+
+  .iot-login-form-container h2 {
+
+    font-size: 28px;
+  }
+}
+
+
+@media (max-width: 380px) {
+
+  .iot-login-page {
+
+    padding: 10px;
+  }
+
+  .iot-login-brand,
+  .iot-login-panel {
+
+    padding: 20px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+  .iot-login-page * {
+
+    transition: none;
+  }
+
+  .iot-login-spinner {
+
+    animation-duration: 2s;
+  }
+}

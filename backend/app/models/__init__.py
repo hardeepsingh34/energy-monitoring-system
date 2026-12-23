@@ -18,3 +18,8 @@ from app.models.shift_schedule import (
 from app.models.shift_production_record import (
     ShiftProductionRecord,
 )
+from app.models.role_permission import role_permissions
+from app.models.role import Role
+from app.models.permission import Permission
+from app.models.user import User
+from app.models.refresh_token import RefreshToken

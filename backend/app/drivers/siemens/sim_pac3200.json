@@ -48,12 +48,20 @@
       "unit": "PF"
     },
     "active_power": {
-      "address": 116,
-      "unit": "kW"
+    "address": 116,
+    "unit": "kW"
+    },
+    "reactive_power": {
+        "address": 118,
+        "unit": "kVAr"
+    },
+    "apparent_power": {
+        "address": 120,
+        "unit": "kVA"
     },
     "total_energy": {
-      "address": 122,
-      "unit": "kWh"
+        "address": 122,
+        "unit": "kWh"
     },
     "voltage_l12": {
       "address": 124,

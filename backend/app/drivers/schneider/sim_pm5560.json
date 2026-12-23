@@ -14,6 +14,7 @@
       "count": 56
     }
   ],
+
   "registers": {
     "voltage_l1": {
       "address": 0,
@@ -48,8 +49,16 @@
       "unit": "PF"
     },
     "active_power": {
-      "address": 16,
-      "unit": "kW"
+    "address": 16,
+    "unit": "kW"
+    },
+    "reactive_power": {
+        "address": 18,
+        "unit": "kVAr"
+    },
+    "apparent_power": {
+        "address": 20,
+        "unit": "kVA"
     },
     "total_energy": {
       "address": 22,

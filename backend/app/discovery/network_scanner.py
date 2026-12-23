@@ -2,7 +2,7 @@ import asyncio
 import ipaddress
 import time
 
-from network_interfaces import NetworkInterfaceManager
+from app.discovery.network_interfaces import NetworkInterfaceManager
 
 
 class NetworkScanner:
@@ -123,6 +123,57 @@ class NetworkScanner:
             "devices": discovered_devices
         }
 
+
+    async def scan_virtual_meters(
+        self,
+        start_port=1502,
+        end_port=1601,
+    ):
+        if not 1 <= start_port <= end_port <= 65535:
+            raise ValueError("Invalid port range")
+
+        if end_port - start_port + 1 > 500:
+            raise ValueError("Maximum 500 ports per scan")
+
+        host = "127.0.0.1"
+
+        start_time = time.perf_counter()
+
+        tasks = [
+            self.check_port(
+                ip=host,
+                port=port,
+                source_ip=host,
+            )
+            for port in range(
+                start_port,
+                end_port + 1,
+            )
+        ]
+
+        results = await asyncio.gather(*tasks)
+
+        discovered_devices = [
+            result
+            for result in results
+            if result is not None
+        ]
+
+        discovered_devices.sort(
+            key=lambda device: device["port"]
+        )
+
+        return {
+            "network": "127.0.0.1/32",
+            "scan_type": "virtual",
+            "scanned_ports": end_port - start_port + 1,
+            "discovered_devices": len(discovered_devices),
+            "scan_time_seconds": round(
+                time.perf_counter() - start_time,
+                2,
+            ),
+            "devices": discovered_devices,
+        }
 
 async def main():
 

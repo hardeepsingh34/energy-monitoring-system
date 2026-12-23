@@ -123,8 +123,8 @@
 }
 
 .stat-icon.purple {
-  background: #312448;
-  color: #a78bfa;
+  background: var(--panel);
+  color: var(--purple);
 }
 
 .consumption-stat > span {
@@ -202,7 +202,7 @@
 .quality-status {
   padding: 5px 10px;
 
-  background: #40371c;
+  background: var(--panel);
   color: var(--amber);
 
   border-radius: 15px;
@@ -211,12 +211,12 @@
 }
 
 .quality-status.good {
-  background: #15382d;
+  background: var(--panel);
   color: var(--green);
 }
 
 .quality-status.unavailable {
-  background: #40232d;
+  background: var(--panel);
   color: var(--red);
 }
 
@@ -224,14 +224,14 @@
   height: 7px;
   margin: 22px 0;
 
-  background: #253349;
+  background: var(--panel);
   border-radius: 10px;
   overflow: hidden;
 }
 
 .quality-progress > div {
   height: 100%;
-  background: #38bdf8;
+  background: var(--primary);
   border-radius: 10px;
   transition: width 250ms ease;
 }
@@ -257,11 +257,11 @@
   gap: 14px;
 
   padding: 18px;
-  border: 1px solid #665321;
+  border: 1px solid var(--border);
   border-radius: 9px;
 
-  background: #302919;
-  color: #fde68a;
+  background: var(--panel);
+  color: var(--amber);
 }
 
 .consumption-warning svg {

@@ -1,19 +1,42 @@
-
 from datetime import datetime, timedelta, timezone
 from uuid import UUID
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import (
+    APIRouter,
+    HTTPException,
+    Query,
+    Depends
+)
 
 from app.services.history_service import HistoryService
 
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED HISTORY ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/history",
-    tags=["Historical Data"]
+    tags=["Historical Data"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.HISTORY_VIEW
+            )
+        )
+    ]
 )
 
 history_service = HistoryService()
 
+
+# ==========================================
+# HISTORICAL DEVICES
+# ==========================================
 
 @router.get("/devices")
 async def get_history_devices():
@@ -26,6 +49,10 @@ async def get_history_devices():
         "devices": devices
     }
 
+
+# ==========================================
+# AVAILABLE PARAMETERS
+# ==========================================
 
 @router.get("/parameters")
 async def get_parameters(device_id: UUID):
@@ -41,6 +68,10 @@ async def get_parameters(device_id: UUID):
         "parameters": parameters
     }
 
+
+# ==========================================
+# HISTORICAL READINGS
+# ==========================================
 
 @router.get("/readings")
 async def get_historical_readings(

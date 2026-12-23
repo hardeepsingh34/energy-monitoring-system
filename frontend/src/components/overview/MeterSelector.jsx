@@ -19,10 +19,6 @@ export default function MeterSelector({
     error,
   } = selection;
 
-  console.log("SLD Hierarchies:", hierarchies);
-console.log("SLD Nodes:", meterOptions);
-console.log("Selected Meter:", selectedMeter);
-
   return (
     <div className="ov-meter-selector">
 

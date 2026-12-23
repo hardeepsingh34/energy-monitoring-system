@@ -1,4 +1,5 @@
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends
+
 from pydantic import BaseModel, Field
 
 from app.services.dashboard_service import (
@@ -8,23 +9,49 @@ from app.services.dashboard_service import (
 from app.services.power_quality_service import (
     PowerQualityService
 )
+
 from app.schemas.power_quality_ranking_schema import (
-    PowerQualityRankingRequest,
+    PowerQualityRankingRequest
 )
 
 from app.services.power_quality_ranking_service import (
-    PowerQualityRankingService,
+    PowerQualityRankingService
 )
 
-ranking_service = PowerQualityRankingService()
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED POWER QUALITY ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/power-quality",
-    tags=["Power Quality"]
+    tags=["Power Quality"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.ANALYTICS_VIEW
+            )
+        )
+    ]
 )
+
+
+# ==========================================
+# SERVICES
+# ==========================================
 
 service = PowerQualityService()
 
+ranking_service = PowerQualityRankingService()
+
+
+# ==========================================
+# REQUEST SCHEMA
+# ==========================================
 
 class PowerQualityRequest(BaseModel):
 
@@ -36,6 +63,10 @@ class PowerQualityRequest(BaseModel):
     )
 
 
+# ==========================================
+# POWER QUALITY SUMMARY
+# ==========================================
+
 @router.post("/summary")
 async def get_power_quality(
     payload: PowerQualityRequest,
@@ -43,12 +74,15 @@ async def get_power_quality(
 ):
 
     dashboard = DashboardService(
+
         connection_manager=(
             request.app.state.connection_manager
         ),
+
         data_collector=(
             request.app.state.data_collector
         ),
+
         driver_registry=(
             request.app.state.driver_registry
         )
@@ -61,6 +95,12 @@ async def get_power_quality(
         main_meter_id=payload.main_meter_id,
         meter_ids=payload.meter_ids
     )
+
+
+# ==========================================
+# POWER QUALITY THRESHOLDS
+# ==========================================
+
 @router.get("/thresholds")
 async def get_power_quality_thresholds():
 
@@ -69,10 +109,14 @@ async def get_power_quality_thresholds():
     }
 
 
+# ==========================================
+# POWER QUALITY RANKING
+# ==========================================
+
 @router.post("/ranking")
 async def get_power_quality_ranking(
     payload: PowerQualityRankingRequest,
-    request: Request,
+    request: Request
 ):
 
     dashboard_service = DashboardService(
@@ -87,7 +131,7 @@ async def get_power_quality_ranking(
 
         driver_registry=(
             request.app.state.driver_registry
-        ),
+        )
     )
 
     overview = dashboard_service.get_overview()
@@ -104,5 +148,5 @@ async def get_power_quality_ranking(
 
         include_unavailable=(
             payload.include_unavailable
-        ),
+        )
     )

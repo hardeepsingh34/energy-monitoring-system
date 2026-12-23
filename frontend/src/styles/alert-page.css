@@ -331,17 +331,17 @@
 
 .alarm-severity.critical {
   color: var(--red);
-  background: rgba(239, 68, 68, 0.12);
+  background: var(--panel);
 }
 
 .alarm-severity.warning {
   color: var(--amber);
-  background: rgba(234, 179, 8, 0.12);
+  background: var(--panel);
 }
 
 .alarm-severity.info {
   color: var(--primary);
-  background: rgba(56, 189, 248, 0.12);
+  background: var(--panel);
 }
 
 .alarm-value {
@@ -454,8 +454,8 @@
   gap: 10px;
   padding: 12px 15px;
   color: var(--red);
-  background: rgba(239, 68, 68, 0.08);
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: var(--panel);
+  border: 1px solid var(--border);
   border-radius: 7px;
   font-size: 13px;
 }

@@ -1,39 +1,54 @@
-
-from fastapi import APIRouter, Request
+from fastapi import APIRouter, Request, Depends
 
 from app.schemas.group_analytics_schema import (
-    GroupAnalyticsRequest,
+    GroupAnalyticsRequest
 )
 
 from app.schemas.shift_group_analytics_schema import (
-    ShiftGroupAnalyticsRequest,
+    ShiftGroupAnalyticsRequest
 )
 
 from app.services.group_analytics_service import (
-    GroupAnalyticsService,
+    GroupAnalyticsService
 )
 
 from app.services.dashboard_service import (
-    DashboardService,
+    DashboardService
 )
 
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
+
+# ==========================================
+# PROTECTED GROUP ANALYTICS ROUTER
+# ==========================================
 
 router = APIRouter(
     prefix="/api/group-analytics",
     tags=["Group Analytics"],
+    dependencies=[
+        Depends(
+            require_permissions(
+                Permissions.ANALYTICS_VIEW
+            )
+        )
+    ]
 )
+
 
 service = GroupAnalyticsService()
 
 
-# =====================================
+# ==========================================
 # CALENDAR GROUP ANALYTICS
-# =====================================
+# ==========================================
 
 @router.post("/summary")
 async def get_group_analytics(
     payload: GroupAnalyticsRequest,
-    request: Request,
+    request: Request
 ):
 
     dashboard_service = DashboardService(
@@ -48,7 +63,7 @@ async def get_group_analytics(
 
         driver_registry=(
             request.app.state.driver_registry
-        ),
+        )
     )
 
     overview = dashboard_service.get_overview()
@@ -61,17 +76,17 @@ async def get_group_analytics(
 
         meters=overview.get("meters", []),
 
-        top_limit=payload.top_limit,
+        top_limit=payload.top_limit
     )
 
 
-# =====================================
+# ==========================================
 # SHIFT GROUP ANALYTICS
-# =====================================
+# ==========================================
 
 @router.post("/shift")
 async def get_shift_group_analytics(
-    payload: ShiftGroupAnalyticsRequest,
+    payload: ShiftGroupAnalyticsRequest
 ):
 
     return await service.get_shift_summary(
@@ -84,5 +99,5 @@ async def get_shift_group_analytics(
 
         shift_date=payload.shift_date,
 
-        top_limit=payload.top_limit,
+        top_limit=payload.top_limit
     )

@@ -1,5 +1,9 @@
-from fastapi import APIRouter, Request
-from fastapi import HTTPException
+from fastapi import (
+    APIRouter,
+    Request,
+    HTTPException,
+    Depends
+)
 
 from app.schemas.device import ManualDeviceRegistration
 
@@ -7,11 +11,22 @@ from app.discovery.network_interfaces import (
     NetworkInterfaceManager
 )
 
+from app.models.user import User
+
+from app.core.permissions import require_permissions
+
+from app.core.permission_constants import Permissions
+
 
 router = APIRouter(
     prefix="/api"
 )
 
+
+# ==========================================
+# HEALTH CHECK
+# Public endpoint
+# ==========================================
 
 @router.get("/health")
 async def health_check():
@@ -22,8 +37,19 @@ async def health_check():
     }
 
 
+# ==========================================
+# NETWORK INTERFACES
+# Permission: meter.discover
+# ==========================================
+
 @router.get("/network/interfaces")
-async def get_network_interfaces():
+async def get_network_interfaces(
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_DISCOVER
+        )
+    )
+):
 
     interfaces = (
         NetworkInterfaceManager.get_interfaces()
@@ -35,8 +61,20 @@ async def get_network_interfaces():
     }
 
 
+# ==========================================
+# SCAN DEVICES
+# Permission: meter.discover
+# ==========================================
+
 @router.post("/devices/scan")
-async def scan_devices(request: Request):
+async def scan_devices(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_DISCOVER
+        )
+    )
+):
 
     device_manager = (
         request.app.state.device_manager
@@ -48,13 +86,26 @@ async def scan_devices(request: Request):
 
     return result
 
+
+# ==========================================
+# REGISTER DEVICE
+# Permission: meter.register
+# ==========================================
+
 @router.post("/devices/register")
 async def register_device(
     payload: ManualDeviceRegistration,
-    request: Request
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_REGISTER
+        )
+    )
 ):
 
-    device_manager = request.app.state.device_manager
+    device_manager = (
+        request.app.state.device_manager
+    )
 
     try:
 
@@ -85,9 +136,22 @@ async def register_device(
             status_code=503,
             detail=str(error)
         )
-    
+
+
+# ==========================================
+# GET REGISTERED DEVICES
+# Permission: meter.view
+# ==========================================
+
 @router.get("/devices")
-async def get_devices(request: Request):
+async def get_devices(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_VIEW
+        )
+    )
+):
 
     device_manager = (
         request.app.state.device_manager
@@ -103,8 +167,20 @@ async def get_devices(request: Request):
     }
 
 
+# ==========================================
+# GET AVAILABLE DRIVERS
+# Permission: meter.register
+# ==========================================
+
 @router.get("/drivers")
-async def get_drivers(request: Request):
+async def get_drivers(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_REGISTER
+        )
+    )
+):
 
     registry = (
         request.app.state.driver_registry
@@ -118,8 +194,20 @@ async def get_drivers(request: Request):
     }
 
 
+# ==========================================
+# GET LATEST METER READINGS
+# Permission: meter.view
+# ==========================================
+
 @router.get("/readings/latest")
-async def get_latest_readings(request: Request):
+async def get_latest_readings(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.METER_VIEW
+        )
+    )
+):
 
     collector = (
         request.app.state.data_collector
@@ -136,8 +224,21 @@ async def get_latest_readings(request: Request):
 
     return snapshot
 
+
+# ==========================================
+# DATABASE LOGGER STATUS
+# Permission: settings.view
+# ==========================================
+
 @router.get("/database/status")
-async def get_database_status(request: Request):
+async def get_database_status(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.SETTINGS_VIEW
+        )
+    )
+):
 
     database_logger = (
         request.app.state.database_logger
@@ -145,13 +246,39 @@ async def get_database_status(request: Request):
 
     return database_logger.get_status()
 
+
+# ==========================================
+# DEVICE RESTORATION STATUS
+# Permission: settings.view
+# ==========================================
+
 @router.get("/devices/restoration/status")
-async def get_restoration_status(request: Request):
+async def get_restoration_status(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.SETTINGS_VIEW
+        )
+    )
+):
 
     return request.app.state.restoration_summary
 
+
+# ==========================================
+# SYSTEM STATUS
+# Permission: dashboard.view
+# ==========================================
+
 @router.get("/system/status")
-async def get_system_status(request: Request):
+async def get_system_status(
+    request: Request,
+    current_user: User = Depends(
+        require_permissions(
+            Permissions.DASHBOARD_VIEW
+        )
+    )
+):
 
     collector = (
         request.app.state.data_collector

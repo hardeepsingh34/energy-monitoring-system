@@ -8,6 +8,7 @@ class DeviceManager:
 
     def __init__(self, driver_registry, connection_manager):
 
+        self.discovery_semaphore = asyncio.Semaphore(25)
         self.driver_registry = driver_registry
         self.connection_manager = connection_manager
 
@@ -88,7 +89,10 @@ class DeviceManager:
 
             endpoints = await asyncio.gather(
                 *[
-                    self.check_port("127.0.0.1", port)
+                    self.limited_check_port(
+                        "127.0.0.1",
+                        port
+                    )
                     for port in range(1502, 1602)
                 ]
             )
@@ -101,7 +105,7 @@ class DeviceManager:
 
             devices = await asyncio.gather(
                 *[
-                    self.discover_device(endpoint)
+                    self.limited_discover_device(endpoint)
                     for endpoint in endpoints
                 ]
             )
@@ -112,6 +116,10 @@ class DeviceManager:
                 if device is not None
             ]
 
+            self.discovered_devices.sort(
+                key=lambda device: device["port"]
+            )
+
             supported = sum(
                 1
                 for device in self.discovered_devices
@@ -120,6 +128,8 @@ class DeviceManager:
 
             return {
                 "scan_completed": True,
+                "scanned_ports": 100,
+                "reachable_endpoints": len(endpoints),
                 "discovered_devices": len(
                     self.discovered_devices
                 ),
@@ -130,62 +140,81 @@ class DeviceManager:
                 "devices": self.discovered_devices
             }
 
+    
     async def register_manual_device(
-        self,
-        ip_address,
-        port,
-        unit_id,
-        manufacturer,
-        model_name
-    ):
-
-        device = {
-            "ip_address": ip_address,
-            "port": port,
-            "unit_id": unit_id,
-            "protocol": "Modbus TCP",
-            "manufacturer": manufacturer,
-            "model_name": model_name,
-            "status": "manually_identified"
-        }
-
-        driver = self.driver_registry.match_device(device)
-
-        if not driver:
-
-            raise ValueError(
-                f"No driver found for "
-                f"{manufacturer} {model_name}"
-            )
-
-        endpoint = await self.check_port(
+            self,
             ip_address,
-            port
-        )
+            port,
+            unit_id,
+            manufacturer,
+            model_name
+        ):
 
-        if not endpoint:
+            device = {
+                "ip_address": ip_address,
+                "port": port,
+                "unit_id": unit_id,
+                "protocol": "Modbus TCP",
+                "manufacturer": manufacturer,
+                "model_name": model_name,
+                "status": "manually_identified"
+            }
 
-            raise ConnectionError(
-                f"Cannot connect to {ip_address}:{port}"
+            driver = self.driver_registry.match_device(device)
+
+            if not driver:
+
+                raise ValueError(
+                    f"No driver found for "
+                    f"{manufacturer} {model_name}"
+                )
+
+            endpoint = await self.check_port(
+                ip_address,
+                port
             )
 
-        device_id = self.connection_manager.register_device(
-            device,
-            driver
-        )
+            if not endpoint:
 
-        print(
-            f"Manually registered: {manufacturer} "
-            f"{model_name} | {device_id}"
-        )
+                raise ConnectionError(
+                    f"Cannot connect to {ip_address}:{port}"
+                )
 
-        return {
-            **device,
-            "device_id": device_id,
-            "driver_id": driver["driver_id"],
-            "supported": True,
-            "registered": True
-        }
+            device_id = self.connection_manager.register_device(
+                device,
+                driver
+            )
+
+            print(
+                f"Manually registered: {manufacturer} "
+                f"{model_name} | {device_id}"
+            )
+
+            return {
+                **device,
+                "device_id": device_id,
+                "driver_id": driver["driver_id"],
+                "supported": True,
+                "registered": True
+            }
+
+    async def limited_check_port(self, ip_address, port):
+
+        async with self.discovery_semaphore:
+
+            return await self.check_port(
+                ip_address,
+                port
+            )
+
+
+    async def limited_discover_device(self, endpoint):
+
+        async with self.discovery_semaphore:
+
+            return await self.discover_device(
+                endpoint
+            )
 
     def get_discovered_devices(self):
 

@@ -41,37 +41,98 @@ class AlertEngine:
 
         self.last_error = None
 
+
+    
     async def refresh_rules(self):
 
         new_rules = await self.service.get_rules()
+
+        database_alerts = (
+            await self.service.get_active_alerts()
+        )
 
         previous = {
             rule["rule_id"]: rule
             for rule in self.rules
         }
 
+        enabled_ids = {
+            rule["rule_id"]
+            for rule in new_rules
+        }
+
+        new_active_alerts = {
+            alert["rule_id"]: alert
+            for alert in database_alerts
+        }
+
         for rule in new_rules:
 
             rule_id = rule["rule_id"]
 
-            if previous.get(rule_id) != rule:
+            previous_alert = self.active_alerts.get(
+                rule_id
+            )
 
-                self.states.pop(rule_id, None)
+            current_alert = new_active_alerts.get(
+                rule_id
+            )
 
-        enabled_ids = {
-            rule["rule_id"] for rule in new_rules
-        }
+            previous_alert_id = (
+                previous_alert["alert_id"]
+                if previous_alert else None
+            )
+
+            current_alert_id = (
+                current_alert["alert_id"]
+                if current_alert else None
+            )
+
+            # Reset timers when configuration or
+            # active alert identity changes.
+
+            if (
+                previous.get(rule_id) != rule
+                or previous_alert_id != current_alert_id
+            ):
+
+                self.states.pop(
+                    rule_id,
+                    None,
+                )
+
+                self.live_values.pop(
+                    rule_id,
+                    None,
+                )
+
+        # Remove disabled or deleted rule states.
 
         self.states = {
             key: value
+
             for key, value in self.states.items()
+
             if key in enabled_ids
         }
+
+        self.live_values = {
+            key: value
+
+            for key, value in self.live_values.items()
+
+            if key in enabled_ids
+        }
+
+        # Synchronize active alerts with PostgreSQL.
+
+        self.active_alerts = new_active_alerts
 
         self.rules = new_rules
 
         self.last_rule_refresh = time.monotonic()
 
+        
     async def restore_active_alerts(self):
 
         alerts = await self.service.get_active_alerts()
@@ -100,6 +161,7 @@ class AlertEngine:
             and math.isfinite(value)
         )
 
+
     @staticmethod
     def is_triggered(rule, value):
 
@@ -107,7 +169,12 @@ class AlertEngine:
 
             return value > rule["threshold"]
 
-        return value < rule["threshold"]
+        if rule["condition"] == "below":
+
+            return value < rule["threshold"]
+
+        return False
+
 
     @staticmethod
     def is_recovered(rule, value):
@@ -120,7 +187,11 @@ class AlertEngine:
 
             return value <= threshold - hysteresis
 
-        return value >= threshold + hysteresis
+        if rule["condition"] == "below":
+
+            return value >= threshold + hysteresis
+
+        return False
 
     async def evaluate_rule(self, rule, meter):
 
@@ -188,8 +259,19 @@ class AlertEngine:
 
                     cleared = await self.service.clear_alert(
                         active_alert["alert_id"],
-                        value
+                        value,
+                        rule,
                     )
+
+                    if not cleared:
+
+                        self.states.pop(rule_id, None)
+
+                        self.live_values.pop(rule_id, None)
+
+                        self.last_rule_refresh = 0
+
+                        return
 
                     if cleared:
 
@@ -226,8 +308,26 @@ class AlertEngine:
                 alert = await self.service.create_alert(
                     rule,
                     value,
-                    unit
+                    unit,
                 )
+
+                if alert is None:
+
+                    self.states.pop(
+                        rule_id,
+                        None,
+                    )
+
+                    self.live_values.pop(
+                        rule_id,
+                        None,
+                    )
+
+                    # Force rule refresh on the next loop.
+
+                    self.last_rule_refresh = 0
+
+                    return
 
                 self.active_alerts[rule_id] = alert
 
@@ -256,6 +356,7 @@ class AlertEngine:
 
             state["last_sample"] = None
 
+
     async def monitoring_loop(self):
 
         while self.running:
@@ -263,6 +364,8 @@ class AlertEngine:
             try:
 
                 now = time.monotonic()
+
+                # Refresh rule configurations.
 
                 if (
                     now - self.last_rule_refresh
@@ -275,7 +378,13 @@ class AlertEngine:
                     self.data_collector.get_latest_snapshot()
                 )
 
-                if snapshot:
+                # No snapshot available.
+
+                if not snapshot:
+
+                    self.invalidate_samples()
+
+                else:
 
                     timestamp = datetime.fromisoformat(
                         snapshot["timestamp"]
@@ -286,18 +395,30 @@ class AlertEngine:
                         - timestamp
                     ).total_seconds()
 
-                    if age > self.max_sample_gap:
+                    # Reject stale or future-dated
+                    # snapshots.
+
+                    if (
+                        age > self.max_sample_gap
+                        or age < 0
+                    ):
 
                         self.invalidate_samples()
 
-                    elif snapshot["cycle_count"] != self.last_cycle:
+                    elif (
+                        snapshot["cycle_count"]
+                        != self.last_cycle
+                    ):
 
                         self.live_values.clear()
 
                         meters = {
+
                             meter["device_id"]: meter
+
                             for meter in snapshot.get(
-                                "devices", []
+                                "devices",
+                                [],
                             )
                         }
 
@@ -310,13 +431,20 @@ class AlertEngine:
                             if meter is not None:
 
                                 await self.evaluate_rule(
-                                    rule, meter
+                                    rule,
+                                    meter,
                                 )
 
                             else:
 
                                 self.states.pop(
-                                    rule["rule_id"], None
+                                    rule["rule_id"],
+                                    None,
+                                )
+
+                                self.live_values.pop(
+                                    rule["rule_id"],
+                                    None,
                                 )
 
                         self.last_cycle = snapshot[
@@ -335,7 +463,9 @@ class AlertEngine:
 
                 self.invalidate_samples()
 
-                logger.exception("Alert engine error")
+                logger.exception(
+                    "Alert engine error"
+                )
 
                 await asyncio.sleep(2)
 
@@ -402,10 +532,18 @@ class AlertEngine:
 
         return await self.service.get_history(limit)
 
-    async def acknowledge_alert(self, alert_id):
+    async def acknowledge_alert(
+        self,
+        alert_id: str,
+        *,
+        user_id: int,
+        username: str,
+    ):
 
         return await self.service.acknowledge_alert(
-            alert_id
+            alert_id,
+            user_id=user_id,
+            username=username,
         )
 
     async def get_summary(self):
